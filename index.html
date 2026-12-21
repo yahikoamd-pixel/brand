@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يحيى عمد | جلسات استشارية لبناء العلامة وتوجيه الجهد</title>
+<meta name="description" content="جلسة ساعة واحدة مع يحيى عمد تخرج منها بعرض واضح، وخطة محتوى لـ30 يوماً، وسكربت محادثة يجلب لك العملاء.">
+<meta property="og:title" content="يحيى عمد | ضع جهدك في المكان الصحيح">
+<meta property="og:description" content="جلسة استشارية مدتها ساعة: عرض واضح، خطة 30 يوماً، وسكربت مبيعات.">
+<link rel="icon" type="image/svg+xml" href="yahya-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#1C1B1A;         /* فحمي: الهيرو والحجز */
+    --ox:#7B2D26;           /* عقيق */
+    --ox-deep:#5E201B;
+    --sand:#E8DCC4;         /* رملي */
+    --brass:#C49A4A;        /* نحاسي */
+    --brass-soft:#E3BE79;
+    --page:#F6F1E7;
+    --card:#FBF8F2;
+    --text:#1C1B1A;
+    --muted:#6B6155;
+    --line:#DDD2BD;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+  .btn{display:inline-block;background:var(--ox);color:var(--sand);text-decoration:none;padding:14px 28px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--ox-deep)}
+  .btn:active{transform:translateY(1px)}
+  .hero .btn,.sticky .btn{background:var(--sand);color:var(--char)}
+  .hero .btn:hover,.sticky .btn:hover{background:#fff}
+  .hero .btn.ghost{background:transparent;color:var(--sand);border:1.5px solid rgba(232,220,196,.45)}
+  .hero .btn.ghost:hover{background:rgba(232,220,196,.1)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--char);color:#fff;position:relative;overflow:hidden}
+  .hero::before{ /* طبقات العقيق: حلقات متداخلة */
+    content:"";position:absolute;inset:0;opacity:.55;
+    background:repeating-radial-gradient(ellipse 70% 90% at 16% 52%,transparent 0 30px,rgba(123,45,38,.55) 30px 34px);
+    -webkit-mask-image:radial-gradient(circle at 16% 52%,#000 0,transparent 65%);
+            mask-image:radial-gradient(circle at 16% 52%,#000 0,transparent 65%);
+  }
+  .nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+  .brand svg{width:38px;height:38px}
+  .nav .btn{padding:9px 20px;font-size:15px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:36px 0 84px}
+  .hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.25;font-weight:700;margin-bottom:20px}
+  .hero p.lead{font-size:19px;color:#d6cdbb;max-width:34em;margin-bottom:30px}
+  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .photo{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#2a2220,#161413);border:1px solid rgba(232,220,196,.14);display:grid;place-items:center;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .photo svg{width:62%;height:auto}
+  /* لوضع صورتك: احذف وسم svg داخل .photo وضع مكانه <img src="yahya.jpg" alt="يحيى عمد"> */
+
+  /* ---------- أرقام ---------- */
+  .facts{background:var(--ox);color:var(--sand)}
+  .facts ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .facts li{padding:26px 18px;border-inline-start:1px solid rgba(232,220,196,.22);font-size:15px}
+  .facts li:first-child{border-inline-start:0}
+  .facts strong{display:block;font-size:32px;line-height:1.2;color:var(--brass-soft);font-weight:700}
+
+  section{padding:76px 0}
+  h2{font-size:clamp(26px,3.6vw,36px);line-height:1.35;margin-bottom:14px;font-weight:700}
+  .sub{color:var(--muted);max-width:38em;margin-bottom:36px}
+
+  /* ---------- علاماتي ---------- */
+  .brands{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+  .brands article{padding:26px 28px;border-bottom:1px solid var(--line)}
+  .brands article:nth-child(odd){border-inline-end:1px solid var(--line)}
+  .brands article:nth-last-child(-n+2){border-bottom:0}
+  .brands h3{font-size:19px;margin-bottom:6px;color:var(--ox)}
+  .brands p{color:var(--muted);font-size:16px}
+
+  /* ---------- ما تحصل عليه ---------- */
+  .deliver{background:var(--card);border-block:1px solid var(--line)}
+  .steps{list-style:none;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ox);color:var(--sand);display:grid;place-items:center;font-weight:700}
+  .steps b{display:block;font-size:18px}
+  .steps span{color:var(--muted)}
+  .note{margin-top:26px;padding:18px 22px;background:var(--page);border-radius:var(--radius);border-inline-start:4px solid var(--ox)}
+
+  /* ---------- كيف تسير الأمور ---------- */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .flow h3{font-size:18px;margin-bottom:10px;padding-bottom:8px;border-bottom:3px solid var(--ox);display:inline-block}
+  .flow ul{padding-inline-start:20px;color:var(--muted)}
+  .flow li{margin-bottom:6px}
+
+  /* ---------- لمن ---------- */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .fit h3{margin-bottom:10px;font-size:19px}
+  .fit ul{padding-inline-start:20px;color:var(--muted)}
+  .fit li{margin-bottom:6px}
+
+  /* ---------- الحجز ---------- */
+  .book{background:var(--char);color:#fff;position:relative;overflow:hidden}
+  .book::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-radial-gradient(ellipse 70% 90% at 84% 55%,transparent 0 30px,rgba(123,45,38,.55) 30px 34px);-webkit-mask-image:radial-gradient(circle at 84% 55%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 84% 55%,#000 0,transparent 60%)}
+  .book .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .book p{color:#d6cdbb;margin-bottom:12px}
+  .price-card{background:var(--card);color:var(--text);border-radius:20px;padding:30px;border-top:6px solid var(--brass)}
+  .price{font-size:54px;font-weight:700;line-height:1.1;color:var(--ox)}
+  .price small{font-size:17px;color:var(--muted);font-weight:500}
+  .price-card ul{list-style:none;padding:0;margin:18px 0 24px}
+  .price-card li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .price-card li:last-child{border-bottom:0}
+  .price-card .btn{display:block;text-align:center;width:100%}
+  .price-card .fine{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+
+  /* ---------- أسئلة ---------- */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 22px;margin-bottom:12px}
+  summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;line-height:1;color:var(--ox);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding-bottom:18px;color:var(--muted)}
+
+  footer{padding:36px 0 96px;color:var(--muted);font-size:15px;text-align:center}
+  .sticky{display:none}
+
+  @media (max-width:820px){
+    body{font-size:16px}
+    .hero-grid,.book .wrap{grid-template-columns:1fr;gap:32px}
+    .hero-grid{padding-bottom:56px}
+    .photo{max-width:260px}
+    .facts ul{grid-template-columns:1fr 1fr}
+    .facts li:nth-child(3){border-inline-start:0}
+    .facts li:nth-child(n+3){border-top:1px solid rgba(232,220,196,.22)}
+    .brands,.flow,.fit{grid-template-columns:1fr}
+    .brands article{border-inline-end:0!important;border-bottom:1px solid var(--line)!important}
+    .brands article:last-child{border-bottom:0!important}
+    section{padding:56px 0}
+    .sticky{display:block;position:fixed;inset-inline:0;bottom:0;padding:10px 16px;background:rgba(28,27,26,.97);z-index:10}
+    .sticky .btn{display:block;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- الشعار: يُستخدم في الأعلى وفي مكان الصورة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="pebble" d="M62 14C98 4 150 8 178 40C204 70 196 130 170 164C144 196 88 198 54 176C18 152 6 98 20 60C28 38 44 22 62 14Z"/>
+  <symbol id="logo" viewBox="0 0 200 200">
+    <use href="#pebble" fill="#7B2D26"/>
+    <use href="#pebble" fill="none" stroke="#C49A4A" stroke-width="3.2" transform="translate(100 100) scale(.88) translate(-100 -100)"/>
+    <use href="#pebble" fill="none" stroke="#C49A4A" stroke-opacity=".45" stroke-width="2.4" transform="translate(100 100) scale(.76) translate(-100 -100)"/>
+    <g transform="translate(43 12) scale(.66)">
+      <path d="M152 82C152 124 134 146 100 146H22C16 146 12 142 12 134" fill="none" stroke="#E8DCC4" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="98" cy="178" r="10" fill="#C49A4A"/><circle cx="124" cy="178" r="10" fill="#C49A4A"/>
+    </g>
+  </symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="التنقل">
+      <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>يحيى عمد</span>
+      <a class="btn book-btn" href="#book">احجز جلسة</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <h1>ضع جهدك في المكان الصحيح</h1>
+        <p class="lead">أنا يحيى. بنيت 4 علامات وقرأت 50 كتاباً في 4 سنوات، وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
+        <div class="cta-row">
+          <a class="btn book-btn" href="#book">احجز جلستك: 99$</a>
+          <a class="btn ghost" href="#deliver">ماذا أحصل عليه من الجلسة؟</a>
+        </div>
+      </div>
+      <div class="photo" aria-label="صورة يحيى عمد">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><strong>4</strong>علامات بنيتها بنفسي</li>
+      <li><strong>+200</strong>طالب خدمتهم وكالة طريق الحرير</li>
+      <li><strong>~400</strong>شخص في اليمن ساعدتهم على الشراء عبر الإنترنت</li>
+      <li><strong>50</strong>كتاباً قرأتها في 4 سنوات</li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <section id="brands">
+    <div class="wrap">
+      <h2>ما أقوله لك جرّبته بنفسي</h2>
+      <p class="sub">كل علامة علّمتني شيئاً مختلفاً عن كيف يضيع الجهد وكيف يثمر.</p>
+      <div class="brands">
+        <article>
+          <h3>Y Net</h3>
+          <p>خدمات عبر الإنترنت في وقت لم تكن فيه طريقة للشراء من الإنترنت في اليمن. هنا تعلّمت كيف أقرأ الفجوة في السوق.</p>
+        </article>
+        <article>
+          <h3>Y Health</h3>
+          <p>برامج تدريب وأنظمة غذائية للمبتدئين. هنا تعلّمت كيف تُبنى علامة من انضباط شخصي.</p>
+        </article>
+        <article>
+          <h3>المونتاج لصنّاع المحتوى</h3>
+          <p>خدمة مونتاج بنظام الدروب سيرفس. كانت أول مهارة تتحول عندي إلى دخل.</p>
+        </article>
+        <article>
+          <h3>Silk Road Scholars</h3>
+          <p>وكالة قبول للطلاب في الصين، ترافق الطالب من باب بيته إلى باب جامعته. هنا تعلّمت الفرق بين مشروع صغير وعمل تجاري حقيقي.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliver" class="deliver">
+    <div class="wrap">
+      <h2>ماذا تحصل عليه من الساعة</h2>
+      <p class="sub">نسير على إطار ثابت من خمس خطوات، ولكل خطوة ناتج مكتوب.</p>
+      <ol class="steps">
+        <li><div><b>الوضوح</b><span>من هو عميلك بالضبط؟ وما المشكلة التي تحلّها له؟ تخرج بوصف عميل مثالي في سطرين.</span></div></li>
+        <li><div><b>العرض</b><span>ماذا تقدّم، وبأي نتيجة، وبكم؟ تخرج بجملة عرض وسعر واضحين.</span></div></li>
+        <li><div><b>الجذب</b><span>أين يوجد عميلك وماذا تقول له؟ تخرج بقناة رئيسية و10 أفكار محتوى.</span></div></li>
+        <li><div><b>التحويل</b><span>كيف تتحول المحادثة إلى بيع دون ضغط؟ تخرج بسكربت محادثة جاهز.</span></div></li>
+        <li><div><b>القياس</b><span>كيف تعرف أن الأمر ينجح؟ تخرج بثلاثة أرقام تتابعها كل أسبوع.</span></div></li>
+      </ol>
+      <p class="note"><b>بعد الجلسة بـ24 ساعة</b> يصلك ملخص مكتوب فيه كل ما سبق، مع خطة 30 يوماً بمهام أسبوعية.</p>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <h2>كيف تسير الأمور</h2>
+      <p class="sub">أدخل الجلسة وأنا مستعد، وتخرج منها وأنت تعرف خطوتك الأولى.</p>
+      <div class="flow">
+        <div>
+          <h3>قبل الجلسة</h3>
+          <ul>
+            <li>تحجز الموعد وتدفع</li>
+            <li>تملأ استمارة قصيرة عن مشروعك</li>
+            <li>أراجع حسابك واستمارتك قبل الموعد</li>
+          </ul>
+        </div>
+        <div>
+          <h3>أثناء الجلسة</h3>
+          <ul>
+            <li>مكالمة فيديو لمدة 60 دقيقة</li>
+            <li>نبدأ بالوضوح والعرض</li>
+            <li>ننتهي بتحديد أول 3 مهام لك</li>
+          </ul>
+        </div>
+        <div>
+          <h3>بعد الجلسة</h3>
+          <ul>
+            <li>ملخص مكتوب خلال 24 ساعة</li>
+            <li>رسالة متابعة بعد 7 أيام</li>
+            <li>جلسة متابعة إن احتجت إليها</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit" style="padding-top:0">
+    <div class="wrap">
+      <h2>هل الجلسة مناسبة لك؟</h2>
+      <p class="sub">من الأفضل أن تعرف قبل الحجز.</p>
+      <div class="fit">
+        <div>
+          <h3>تناسبك إذا</h3>
+          <ul>
+            <li>لديك مشروع أو خدمة، وليس لديك عملاء ثابتون</li>
+            <li>تعمل كثيراً وتشعر أن النتيجة أقل من الجهد</li>
+            <li>مستعد لتنفيذ خطوات واضحة بعد الجلسة</li>
+          </ul>
+        </div>
+        <div>
+          <h3>لا تناسبك إذا</h3>
+          <ul>
+            <li>لا تملك بعد فكرة أو خدمة تقدّمها</li>
+            <li>تريد وعداً بدخل أو بأرقام مضمونة</li>
+            <li>تريد من يعمل بدلاً عنك</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap">
+      <div>
+        <h2>احجز جلستك</h2>
+        <p>ساعة واحدة، تخرج منها بعرض واضح، وخطة لـ30 يوماً، وسكربت محادثة مع العملاء.</p>
+        <p>عدد الجلسات محدود كل أسبوع، حتى أستعد لكل جلسة كما ينبغي.</p>
+      </div>
+      <div class="price-card">
+        <div class="price">99$ <small>/ جلسة (60 دقيقة)</small></div>
+        <ul>
+          <li>مراجعة لمشروعك قبل الجلسة</li>
+          <li>مكالمة فيديو لمدة ساعة</li>
+          <li>ملخص مكتوب وخطة 30 يوماً</li>
+          <li>رسالة متابعة بعد 7 أيام</li>
+        </ul>
+        <a class="btn book-btn" href="#">اختر موعدك</a>
+        <p class="fine">تظهر لك المواعيد بتوقيتك المحلي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>أسئلة شائعة</h2>
+      <details>
+        <summary>كيف تتم الجلسة؟</summary>
+        <p>عبر مكالمة فيديو، ويصلك الرابط بعد تأكيد الحجز. تأكد قبلها من الإنترنت والصوت.</p>
+      </details>
+      <details>
+        <summary>هل تضمن لي نتائج؟</summary>
+        <p>لا أعد بدخل أو بأرقام. أعدك بخطة واضحة وقابلة للتنفيذ، والنتيجة تعتمد على تنفيذك.</p>
+      </details>
+      <details>
+        <summary>كيف أدفع؟</summary>
+        <p>تظهر لك طرق الدفع المتاحة أثناء الحجز. وإن لم تناسبك أي منها، راسلني قبل الحجز لنجد حلاً.</p>
+      </details>
+      <details>
+        <summary>ماذا لو لم يناسبني الموعد؟</summary>
+        <p>يمكنك تغيير الموعد قبل الجلسة بـ24 ساعة على الأقل.</p>
+      </details>
+      <details>
+        <summary>بأي لغة تكون الجلسة؟</summary>
+        <p>بالعربية، ويمكن بالإنجليزية إن كنت تفضّل ذلك.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 يحيى عمد</div>
+</footer>
+
+<div class="sticky"><a class="btn book-btn" href="#book">احجز جلستك: 99$</a></div>
+
+<script>
+  // ضع رابط الحجز هنا (Cal.com أو Calendly). زر "اختر موعدك" يقرأ منه.
+  var BOOKING_URL = "";
+  document.querySelectorAll('.price-card .book-btn').forEach(function (a) {
+    if (BOOKING_URL) { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; }
+  });
+</script>
+</body>
+</html>
