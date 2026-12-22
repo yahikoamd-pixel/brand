@@ -7,149 +7,250 @@
 <meta name="description" content="جلسة ساعة واحدة مع يحيى عمد تخرج منها بعرض واضح، وخطة محتوى لـ30 يوماً، وسكربت محادثة يجلب لك العملاء.">
 <meta property="og:title" content="يحيى عمد | ضع جهدك في المكان الصحيح">
 <meta property="og:description" content="جلسة استشارية مدتها ساعة: عرض واضح، خطة 30 يوماً، وسكربت مبيعات.">
+<meta name="theme-color" content="#1C1B1A">
 <link rel="icon" type="image/svg+xml" href="yahya-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=' js'</script>
 <style>
   :root{
-    --char:#1C1B1A;         /* فحمي: الهيرو والحجز */
-    --ox:#7B2D26;           /* عقيق */
-    --ox-deep:#5E201B;
-    --sand:#E8DCC4;         /* رملي */
-    --brass:#C49A4A;        /* نحاسي */
-    --brass-soft:#E3BE79;
-    --page:#F6F1E7;
-    --card:#FBF8F2;
-    --text:#1C1B1A;
-    --muted:#6B6155;
-    --line:#DDD2BD;
-    --radius:14px;
+    --char:#1C1B1A; --ox:#7B2D26; --ox-deep:#5E201B; --ox-glow:#A3463A;
+    --sand:#E8DCC4; --brass:#C49A4A; --brass-soft:#E3BE79;
+    --page:#F6F1E7; --card:#FBF8F2; --text:#1C1B1A; --muted:#6B6155; --line:#DDD2BD;
+    --radius:18px; --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box;margin:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{font-family:"Almarai",Tahoma,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
   :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  button{font:inherit}
 
-  .btn{display:inline-block;background:var(--ox);color:var(--sand);text-decoration:none;padding:14px 28px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
-  .btn:hover{background:var(--ox-deep)}
-  .btn:active{transform:translateY(1px)}
-  .hero .btn,.sticky .btn{background:var(--sand);color:var(--char)}
-  .hero .btn:hover,.sticky .btn:hover{background:#fff}
-  .hero .btn.ghost{background:transparent;color:var(--sand);border:1.5px solid rgba(232,220,196,.45)}
-  .hero .btn.ghost:hover{background:rgba(232,220,196,.1)}
+  /* شريط التقدم */
+  .progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:transparent}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brass),var(--brass-soft));transform-origin:right}
 
-  /* ---------- Hero ---------- */
-  .hero{background:var(--char);color:#fff;position:relative;overflow:hidden}
-  .hero::before{ /* طبقات العقيق: حلقات متداخلة */
-    content:"";position:absolute;inset:0;opacity:.55;
-    background:repeating-radial-gradient(ellipse 70% 90% at 16% 52%,transparent 0 30px,rgba(123,45,38,.55) 30px 34px);
-    -webkit-mask-image:radial-gradient(circle at 16% 52%,#000 0,transparent 65%);
-            mask-image:radial-gradient(circle at 16% 52%,#000 0,transparent 65%);
-  }
-  .nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
-  .brand svg{width:38px;height:38px}
-  .nav .btn{padding:9px 20px;font-size:15px}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding:36px 0 84px}
-  .hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.25;font-weight:700;margin-bottom:20px}
-  .hero p.lead{font-size:19px;color:#d6cdbb;max-width:34em;margin-bottom:30px}
-  .hero .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-  .photo{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#2a2220,#161413);border:1px solid rgba(232,220,196,.14);display:grid;place-items:center;overflow:hidden}
-  .photo img{width:100%;height:100%;object-fit:cover}
-  .photo svg{width:62%;height:auto}
-  /* لوضع صورتك: احذف وسم svg داخل .photo وضع مكانه <img src="yahya.jpg" alt="يحيى عمد"> */
+  /* أزرار */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ox);color:var(--sand);text-decoration:none;padding:15px 30px;border-radius:999px;border:0;font-weight:700;cursor:pointer;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(120%);transition:transform .7s var(--ease)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(123,45,38,.35)}
+  .btn:hover::after{transform:translateX(-120%)}
+  .btn:active{transform:translateY(0)}
+  .btn.light{background:var(--sand);color:var(--char)}
+  .btn.light:hover{box-shadow:0 10px 28px rgba(232,220,196,.25)}
+  .btn.ghost{background:transparent;color:var(--sand);border:1.5px solid rgba(232,220,196,.4)}
+  .btn.ghost:hover{background:rgba(232,220,196,.08);box-shadow:none}
+  .btn.pulse{animation:pulse 2.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,154,74,.5)}70%{box-shadow:0 0 0 16px rgba(196,154,74,0)}100%{box-shadow:0 0 0 0 rgba(196,154,74,0)}}
 
-  /* ---------- أرقام ---------- */
-  .facts{background:var(--ox);color:var(--sand)}
+  /* شريط التنقل */
+  .topnav{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s,padding .3s;padding:14px 0}
+  .topnav.scrolled{background:rgba(28,27,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(232,220,196,.1);padding:8px 0}
+  .topnav .wrap{display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+  .brand svg{width:40px;height:40px}
+  .menu{display:flex;gap:26px;align-items:center}
+  .menu a:not(.btn){color:rgba(255,255,255,.82);text-decoration:none;font-size:15px;position:relative;padding:4px 0}
+  .menu a:not(.btn)::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+  .menu a:not(.btn):hover::after{transform:scaleX(1)}
+  .topnav .btn{padding:9px 22px;font-size:15px}
+
+  /* الهيرو */
+  .hero{background:var(--char);color:#fff;position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center}
+  .hero .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(163,70,58,.55),rgba(123,45,38,.18) 45%,transparent 70%);left:var(--mx,70%);top:var(--my,40%);transform:translate(-50%,-50%);pointer-events:none;transition:left .5s var(--ease),top .5s var(--ease)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-radial-gradient(ellipse 70% 90% at 22% 55%,transparent 0 34px,rgba(123,45,38,.5) 34px 37px);-webkit-mask-image:radial-gradient(circle at 22% 55%,#000 0,transparent 62%);mask-image:radial-gradient(circle at 22% 55%,#000 0,transparent 62%);animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1) rotate(0)}to{transform:scale(1.12) rotate(4deg)}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:130px 0 90px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--brass-soft);letter-spacing:.04em;margin-bottom:18px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--brass)}
+  .hero h1{font-size:clamp(40px,7vw,78px);line-height:1.15;font-weight:800;margin-bottom:24px}
+  .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.04em 0 .34em;margin-bottom:-.3em}
+  .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i)*.09s + .15s)}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brass-soft),var(--brass));-webkit-background-clip:text;background-clip:text;color:transparent}
+  @keyframes rise{to{transform:none}}
+  .hero p.lead{font-size:19px;color:#d6cdbb;max-width:34em;margin-bottom:32px;opacity:0;animation:fade .9s .8s var(--ease) forwards}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .9s 1s var(--ease) forwards}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;opacity:0;animation:fade .9s 1.2s var(--ease) forwards}
+  .chips span{font-size:14px;padding:5px 16px;border-radius:999px;border:1px solid rgba(232,220,196,.22);color:#d6cdbb;background:rgba(232,220,196,.05)}
+
+  .orb{position:relative;aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%;opacity:0;animation:fade 1.2s .4s var(--ease) forwards}
+  .orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .orb .ring{transform-origin:100px 100px;fill:none;stroke:var(--brass);stroke-width:.5}
+  .orb .r1{stroke-dasharray:2 5;animation:spin 40s linear infinite}
+  .orb .r2{stroke-dasharray:1 7;animation:spin 60s linear infinite reverse;opacity:.7}
+  .orb .core{transform-origin:100px 100px;animation:float 7s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes float{0%,100%{transform:translateY(-6px) rotate(-1.5deg)}50%{transform:translateY(8px) rotate(1.5deg)}}
+  .photo-slot{display:none}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(232,220,196,.4);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--brass);animation:wheel 1.8s infinite}
+  @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+  /* شريط متحرك */
+  .marquee{background:var(--ox);color:var(--sand);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(232,220,196,.12)}
+  .marquee .track{display:flex;width:max-content;animation:marq 32s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee span{font-size:20px;font-weight:700;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+  .marquee span::after{content:"✦";color:var(--brass-soft);font-size:14px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* أرقام */
+  .facts{background:var(--char);color:var(--sand)}
   .facts ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-  .facts li{padding:26px 18px;border-inline-start:1px solid rgba(232,220,196,.22);font-size:15px}
+  .facts li{padding:38px 20px;border-inline-start:1px solid rgba(232,220,196,.14);font-size:15px;color:#d6cdbb}
   .facts li:first-child{border-inline-start:0}
-  .facts strong{display:block;font-size:32px;line-height:1.2;color:var(--brass-soft);font-weight:700}
+  .facts strong{display:block;font-size:clamp(34px,4.6vw,52px);line-height:1.1;color:var(--brass-soft);font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 
-  section{padding:76px 0}
-  h2{font-size:clamp(26px,3.6vw,36px);line-height:1.35;margin-bottom:14px;font-weight:700}
-  .sub{color:var(--muted);max-width:38em;margin-bottom:36px}
+  section{padding:96px 0}
+  .kicker{display:inline-block;color:var(--ox);font-weight:800;font-size:14px;letter-spacing:.06em;margin-bottom:10px}
+  h2{font-size:clamp(28px,4.4vw,46px);line-height:1.25;margin-bottom:14px;font-weight:800}
+  .sub{color:var(--muted);max-width:38em;margin-bottom:44px;font-size:18px}
 
-  /* ---------- علاماتي ---------- */
-  .brands{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
-  .brands article{padding:26px 28px;border-bottom:1px solid var(--line)}
-  .brands article:nth-child(odd){border-inline-end:1px solid var(--line)}
-  .brands article:nth-last-child(-n+2){border-bottom:0}
-  .brands h3{font-size:19px;margin-bottom:6px;color:var(--ox)}
+  /* ظهور عند التمرير */
+  .js [data-r]{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*.1s)}
+  .js [data-r].in{opacity:1;transform:none}
+
+  /* علاماتي */
+  .feature{background:linear-gradient(135deg,var(--ox),var(--ox-deep));color:#fff;border-radius:26px;padding:44px 46px;margin-bottom:22px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+  .feature::after{content:"";position:absolute;inset-inline-start:-110px;bottom:-130px;width:360px;height:360px;border-radius:50%;border:2px solid rgba(196,154,74,.45);box-shadow:0 0 0 30px rgba(196,154,74,.12),0 0 0 62px rgba(196,154,74,.07);animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.08)}}
+  .feature>*{position:relative;z-index:1}
+  .tag{display:inline-block;background:rgba(0,0,0,.28);color:var(--brass-soft);font-size:14px;font-weight:700;padding:4px 16px;border-radius:999px;margin-bottom:14px}
+  .feature h3{font-size:clamp(30px,4vw,44px);line-height:1.2;margin-bottom:12px;font-weight:800;direction:ltr;text-align:right}
+  .feature p{color:rgba(255,255,255,.92);max-width:40em;font-size:18px}
+  .proof{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 28px}
+  .proof li{position:relative;padding-inline-start:20px;font-weight:700}
+  .proof li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--brass-soft)}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{display:grid;place-items:center;width:48px;height:48px;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;transition:background .25s,transform .25s var(--ease),color .25s}
+  .links a[href]:hover{background:var(--sand);color:var(--ox);transform:translateY(-4px)}
+  .links a:not([href]){cursor:default}
+  .links svg{width:22px;height:22px;fill:currentColor}
+  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .brands article{padding:28px 28px 30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+  .brands article::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--ox),var(--brass));transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+  .brands article:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(28,27,26,.12);border-color:transparent}
+  .brands article:hover::before{transform:scaleX(1)}
+  .brands h3{font-size:21px;margin-bottom:8px;color:var(--ox);font-weight:800}
   .brands p{color:var(--muted);font-size:16px}
 
-  /* ---------- ما تحصل عليه ---------- */
+  /* ما تحصل عليه */
   .deliver{background:var(--card);border-block:1px solid var(--line)}
-  .steps{list-style:none;padding:0;counter-reset:s}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
-  .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ox);color:var(--sand);display:grid;place-items:center;font-weight:700}
-  .steps b{display:block;font-size:18px}
-  .steps span{color:var(--muted)}
-  .note{margin-top:26px;padding:18px 22px;background:var(--page);border-radius:var(--radius);border-inline-start:4px solid var(--ox)}
+  .deliver-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:stretch}
+  .tabs{display:flex;flex-direction:column;gap:10px}
+  .tab{position:relative;text-align:right;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--page);cursor:pointer;overflow:hidden;color:var(--text);transition:transform .3s var(--ease),border-color .3s,background .3s}
+  .tab:hover{transform:translateX(-6px)}
+  .tab .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sand);color:var(--ox);transition:background .3s,color .3s}
+  .tab b{font-size:19px}
+  .tab .bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:right}
+  .tab[aria-selected="true"]{background:var(--ox);color:var(--sand);border-color:var(--ox)}
+  .tab[aria-selected="true"] .n{background:var(--brass);color:var(--char)}
+  .tab[aria-selected="true"] .bar{animation:fill 5.5s linear forwards}
+  .paused .tab[aria-selected="true"] .bar{animation:none;transform:scaleX(1)}
+  @keyframes fill{to{transform:scaleX(1)}}
+  .panel{position:relative;background:var(--char);color:#fff;border-radius:24px;padding:40px 38px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+  .panel::before{content:"";position:absolute;inset:0;opacity:.45;background:repeating-radial-gradient(ellipse 70% 90% at 15% 90%,transparent 0 30px,rgba(123,45,38,.6) 30px 33px);-webkit-mask-image:radial-gradient(circle at 15% 90%,#000 0,transparent 65%);mask-image:radial-gradient(circle at 15% 90%,#000 0,transparent 65%)}
+  .panel>*{position:relative}
+  .panel .big{font-size:110px;line-height:1;font-weight:800;color:rgba(196,154,74,.28);margin-bottom:-6px;direction:ltr;text-align:right}
+  .panel .q{font-size:clamp(22px,2.6vw,29px);font-weight:800;line-height:1.5;margin-bottom:18px}
+  .panel .out{display:inline-flex;align-items:center;gap:12px;background:rgba(196,154,74,.14);border:1px solid rgba(196,154,74,.4);color:var(--brass-soft);padding:12px 20px;border-radius:14px;font-weight:700;align-self:flex-start}
+  .panel .out small{color:#d6cdbb;font-weight:400}
+  .panel .swap{animation:swap .5s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .note{margin-top:30px;padding:20px 24px;background:var(--page);border-radius:var(--radius);border-inline-start:4px solid var(--ox)}
 
-  /* ---------- كيف تسير الأمور ---------- */
-  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .flow h3{font-size:18px;margin-bottom:10px;padding-bottom:8px;border-bottom:3px solid var(--ox);display:inline-block}
+  /* كيف تسير الأمور */
+  .flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .flow::before{content:"";position:absolute;top:27px;inset-inline:8%;height:2px;background:linear-gradient(90deg,var(--ox),var(--brass));transform:scaleX(0);transform-origin:right;transition:transform 1.4s var(--ease) .2s}
+  .flow.in::before{transform:scaleX(1)}
+  .flow>div{position:relative;padding-top:68px}
+  .flow>div::before{content:attr(data-n);position:absolute;top:0;inset-inline-start:0;width:56px;height:56px;border-radius:50%;background:var(--page);border:2px solid var(--ox);color:var(--ox);display:grid;place-items:center;font-weight:800;font-size:20px;z-index:1}
+  .flow h3{font-size:22px;margin-bottom:12px;font-weight:800}
   .flow ul{padding-inline-start:20px;color:var(--muted)}
-  .flow li{margin-bottom:6px}
+  .flow li{margin-bottom:8px}
+  .flow li::marker{color:var(--brass)}
 
-  /* ---------- لمن ---------- */
-  .fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .fit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
-  .fit h3{margin-bottom:10px;font-size:19px}
-  .fit ul{padding-inline-start:20px;color:var(--muted)}
-  .fit li{margin-bottom:6px}
+  /* لمن */
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .fit>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px}
+  .fit h3{margin-bottom:14px;font-size:21px;font-weight:800}
+  .fit ul{list-style:none;padding:0}
+  .fit li{position:relative;padding-inline-start:34px;margin-bottom:12px;color:var(--muted)}
+  .fit li::before{position:absolute;inset-inline-start:0;top:2px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800}
+  .fit .yes li::before{content:"✓";background:rgba(123,45,38,.12);color:var(--ox)}
+  .fit .no li::before{content:"✕";background:rgba(28,27,26,.08);color:#6b6155}
 
-  /* ---------- الحجز ---------- */
+  /* الحجز */
   .book{background:var(--char);color:#fff;position:relative;overflow:hidden}
-  .book::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-radial-gradient(ellipse 70% 90% at 84% 55%,transparent 0 30px,rgba(123,45,38,.55) 30px 34px);-webkit-mask-image:radial-gradient(circle at 84% 55%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 84% 55%,#000 0,transparent 60%)}
-  .book .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-  .book p{color:#d6cdbb;margin-bottom:12px}
-  .price-card{background:var(--card);color:var(--text);border-radius:20px;padding:30px;border-top:6px solid var(--brass)}
-  .price{font-size:54px;font-weight:700;line-height:1.1;color:var(--ox)}
-  .price small{font-size:17px;color:var(--muted);font-weight:500}
-  .price-card ul{list-style:none;padding:0;margin:18px 0 24px}
-  .price-card li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .book::before{content:"";position:absolute;inset:0;opacity:.55;background:repeating-radial-gradient(ellipse 70% 90% at 82% 55%,transparent 0 34px,rgba(123,45,38,.55) 34px 37px);-webkit-mask-image:radial-gradient(circle at 82% 55%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 82% 55%,#000 0,transparent 60%);animation:drift 26s ease-in-out infinite alternate}
+  .book .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .book h2{color:#fff}
+  .book p{color:#d6cdbb;margin-bottom:14px;font-size:18px}
+  .price-card{background:var(--card);color:var(--text);border-radius:26px;padding:36px;border-top:6px solid var(--brass);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:transform .2s ease-out;will-change:transform}
+  .price{font-size:66px;font-weight:800;line-height:1.05;color:var(--ox)}
+  .price small{font-size:17px;color:var(--muted);font-weight:400}
+  .price-card ul{list-style:none;padding:0;margin:20px 0 26px}
+  .price-card li{padding:10px 0 10px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:12px;align-items:center}
+  .price-card li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:rgba(123,45,38,.12);color:var(--ox);display:grid;place-items:center;font-size:13px;font-weight:800}
   .price-card li:last-child{border-bottom:0}
-  .price-card .btn{display:block;text-align:center;width:100%}
-  .price-card .fine{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+  .price-card .btn{width:100%}
+  .price-card .fine{margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center}
+  .price-card .fine a{color:var(--ox);font-weight:700}
 
-  /* ---------- أسئلة ---------- */
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 22px;margin-bottom:12px}
-  summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  /* أسئلة */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 24px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s}
+  details[open]{border-color:var(--ox);box-shadow:0 10px 28px rgba(123,45,38,.1)}
+  summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:24px;line-height:1;color:var(--ox);transition:transform .2s}
+  summary::after{content:"+";font-size:28px;line-height:1;color:var(--ox);transition:transform .3s var(--ease)}
   details[open] summary::after{transform:rotate(45deg)}
-  details p{padding-bottom:18px;color:var(--muted)}
+  details p{padding-bottom:20px;color:var(--muted);animation:fade .45s var(--ease)}
 
-  footer{padding:36px 0 96px;color:var(--muted);font-size:15px;text-align:center}
+  footer{background:var(--char);color:#b8ae9b;padding:46px 0 100px;font-size:15px;text-align:center}
+  footer .contact{margin-bottom:14px}
+  footer .contact a{color:var(--brass-soft);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
+  footer .contact a:hover{text-decoration:underline}
+  footer svg{width:46px;height:46px;margin-bottom:14px}
   .sticky{display:none}
 
-  @media (max-width:820px){
+  @media (max-width:860px){
     body{font-size:16px}
-    .hero-grid,.book .wrap{grid-template-columns:1fr;gap:32px}
-    .hero-grid{padding-bottom:56px}
-    .photo{max-width:260px}
+    section{padding:68px 0}
+    .menu a:not(.btn){display:none}
+    .hero-grid,.book .wrap,.deliver-grid{grid-template-columns:1fr;gap:34px}
+    .hero-grid{padding:110px 0 80px}
+    .orb{max-width:240px;order:-1}
+    .hero{min-height:auto}
+    .scroll-hint{display:none}
     .facts ul{grid-template-columns:1fr 1fr}
     .facts li:nth-child(3){border-inline-start:0}
-    .facts li:nth-child(n+3){border-top:1px solid rgba(232,220,196,.22)}
-    .brands,.flow,.fit{grid-template-columns:1fr}
-    .brands article{border-inline-end:0!important;border-bottom:1px solid var(--line)!important}
-    .brands article:last-child{border-bottom:0!important}
-    section{padding:56px 0}
-    .sticky{display:block;position:fixed;inset-inline:0;bottom:0;padding:10px 16px;background:rgba(28,27,26,.97);z-index:10}
-    .sticky .btn{display:block;text-align:center}
+    .facts li:nth-child(n+3){border-top:1px solid rgba(232,220,196,.14)}
+    .brands,.fit,.flow{grid-template-columns:1fr}
+    .flow::before{display:none}
+    .feature{padding:32px 24px}
+    .panel{min-height:300px;padding:32px 26px}
+    .panel .big{font-size:80px}
+    .price{font-size:54px}
+    .links a{width:42px;height:42px}
+    .sticky{display:block;position:fixed;inset-inline:0;bottom:0;padding:10px 16px;background:rgba(28,27,26,.95);backdrop-filter:blur(10px);z-index:40;transform:translateY(110%);transition:transform .4s var(--ease)}
+    .sticky.show{transform:none}
+    .sticky .btn{width:100%}
   }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .js [data-r]{opacity:1;transform:none}
+    .hero h1 .w>span,.hero p.lead,.cta-row,.chips,.orb{opacity:1;transform:none}
+    .flow::before{transform:scaleX(1)}
+  }
 </style>
 </head>
 <body>
 
-<!-- الشعار: يُستخدم في الأعلى وفي مكان الصورة -->
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <path id="pebble" d="M62 14C98 4 150 8 178 40C204 70 196 130 170 164C144 196 88 198 54 176C18 152 6 98 20 60C28 38 44 22 62 14Z"/>
   <symbol id="logo" viewBox="0 0 200 200">
@@ -163,36 +264,64 @@
   </symbol>
 </defs></svg>
 
-<header class="hero">
+<nav class="topnav" id="nav" aria-label="التنقل">
   <div class="wrap">
-    <nav class="nav" aria-label="التنقل">
-      <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>يحيى عمد</span>
-      <a class="btn book-btn" href="#book">احجز جلسة</a>
-    </nav>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>يحيى عمد</a>
+    <div class="menu">
+      <a href="#brands">تجربتي</a>
+      <a href="#deliver">الجلسة</a>
+      <a href="#faq">أسئلة</a>
+      <button class="btn light book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>احجز جلسة</button>
+    </div>
+  </div>
+</nav>
 
+<header class="hero" id="top">
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1>ضع جهدك في المكان الصحيح</h1>
-        <p class="lead">أنا يحيى. بنيت 4 علامات وقرأت 50 كتاباً في 4 سنوات، وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
+        <div class="eyebrow">جلسات استشارية فردية</div>
+        <h1 aria-label="ضع جهدك في المكان الصحيح">
+          <span class="w" style="--i:0"><span>ضع</span></span>
+          <span class="w" style="--i:1"><span>جهدك</span></span>
+          <span class="w" style="--i:2"><span>في</span></span>
+          <span class="w" style="--i:3"><span><em>المكان</em></span></span>
+          <span class="w" style="--i:4"><span><em>الصحيح</em></span></span>
+        </h1>
+        <p class="lead">أنا يحيى. بنيت 4 علامات، وقرأت 50 كتاباً في تطوير الذات وبناء الأعمال والمبيعات والتسويق، واستثمرت نحو 4,000 دولار في دورات تدريبية، وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
         <div class="cta-row">
-          <a class="btn book-btn" href="#book">احجز جلستك: 99$</a>
+          <button class="btn light pulse book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>احجز جلستك: 99$</button>
           <a class="btn ghost" href="#deliver">ماذا أحصل عليه من الجلسة؟</a>
         </div>
+        <div class="chips"><span>60 دقيقة</span><span>مكالمة فيديو</span><span>ملخص مكتوب</span><span>خطة 30 يوماً</span></div>
       </div>
-      <div class="photo" aria-label="صورة يحيى عمد">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="orb" aria-hidden="true" id="orb">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring r1" cx="100" cy="100" r="96"/>
+          <circle class="ring r2" cx="100" cy="100" r="86"/>
+          <g class="core"><use href="#logo" x="22" y="22" width="156" height="156"/></g>
+        </svg>
       </div>
     </div>
   </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
 </header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>الوضوح</span><span>العرض</span><span>الجذب</span><span>التحويل</span><span>القياس</span><span>ضع جهدك في المكان الصحيح</span>
+    <span>الوضوح</span><span>العرض</span><span>الجذب</span><span>التحويل</span><span>القياس</span><span>ضع جهدك في المكان الصحيح</span>
+  </div>
+</div>
 
 <div class="facts">
   <div class="wrap">
     <ul>
-      <li><strong>4</strong>علامات بنيتها بنفسي</li>
-      <li><strong>+200</strong>طالب خدمتهم وكالة طريق الحرير</li>
-      <li><strong>~400</strong>شخص في اليمن ساعدتهم على الشراء عبر الإنترنت</li>
-      <li><strong>50</strong>كتاباً قرأتها في 4 سنوات</li>
+      <li data-r><strong data-to="4" data-pre="">4</strong>علامات بنيتها بنفسي</li>
+      <li data-r style="--d:1"><strong data-to="200" data-pre="+">+200</strong>طالب خدمتهم وكالة طريق الحرير</li>
+      <li data-r style="--d:2"><strong data-to="400" data-pre="~">~400</strong>شخص في اليمن ساعدتهم على الشراء عبر الإنترنت</li>
+      <li data-r style="--d:3"><strong data-to="10" data-pre="">10</strong>من صنّاع المحتوى قدّمت لهم خدمات المونتاج</li>
     </ul>
   </div>
 </div>
@@ -200,72 +329,78 @@
 <main>
   <section id="brands">
     <div class="wrap">
-      <h2>ما أقوله لك جرّبته بنفسي</h2>
-      <p class="sub">كل علامة علّمتني شيئاً مختلفاً عن كيف يضيع الجهد وكيف يثمر.</p>
+      <span class="kicker" data-r>تجربتي</span>
+      <h2 data-r>ما أقوله لك جرّبته بنفسي</h2>
+      <p class="sub" data-r>كل علامة علّمتني شيئاً مختلفاً عن كيف يضيع الجهد وكيف يثمر.</p>
+
+      <article class="feature tilt" data-r>
+        <span class="tag">العمل الذي أركّز عليه الآن</span>
+        <h3>Silk Road Scholars</h3>
+        <p>وكالة قبول للطلاب في الصين. نرافق الطالب من باب بيته في دولته إلى باب جامعته: استشارة قبل التقديم، وتجهيز الأوراق، والطيران، وكل ما بينهما.</p>
+        <ul class="proof">
+          <li>أكثر من 200 طالب</li>
+          <li>تراخيص رسمية في الإمارات والصين</li>
+          <li>تعويض 1,000 دولار إذا أخطأنا في ملفك</li>
+          <li>وغيرها الكثير من الخدمات المميزة، يمكنك زيارة صفحاتنا على السوشل ميديا</li>
+        </ul>
+        <div class="links">
+          <a data-social="youtube" aria-label="يوتيوب" title="يوتيوب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3L10 15z"/></svg></a>
+          <a data-social="instagram" aria-label="إنستغرام" title="إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.200A4.800 4.800 0 1 0 12 16.800 4.800 4.800 0 0 0 12 7.200zm0 7.900a3.100 3.100 0 1 1 0-6.200 3.100 3.100 0 0 1 0 6.200zM17.100 6.100a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200zM12 2.200c-2.700 0-3 0-4.100.1-1.100 0-1.800.2-2.400.5-.7.3-1.200.6-1.800 1.200s-.9 1.100-1.200 1.800c-.3.600-.4 1.300-.5 2.400C2 9.300 2 9.600 2 12.300s0 3 .1 4.100c0 1.100.2 1.800.5 2.400.3.700.6 1.200 1.200 1.800s1.100.9 1.800 1.200c.6.300 1.300.4 2.400.5 1.100.1 1.400.1 4.100.1s3 0 4.100-.1c1.100 0 1.800-.2 2.400-.5.700-.3 1.200-.6 1.800-1.200s.9-1.100 1.200-1.800c.3-.6.4-1.300.5-2.400.1-1.100.1-1.400.1-4.100s0-3-.1-4.100c0-1.100-.2-1.800-.5-2.400-.3-.7-.6-1.200-1.200-1.800s-1.100-.9-1.800-1.200c-.6-.3-1.300-.4-2.400-.5C15 2.200 14.700 2.200 12 2.200zm0 1.800c2.700 0 3 0 4 .1.900 0 1.400.2 1.800.3.500.2.800.4 1.100.8.300.3.600.6.800 1.100.1.400.3.900.3 1.800.1 1 .1 1.300.1 4s0 3-.1 4c0 .9-.2 1.400-.3 1.800-.2.500-.4.800-.8 1.100-.3.300-.6.600-1.100.8-.4.100-.9.300-1.800.3-1 .1-1.300.1-4 .1s-3 0-4-.1c-.9 0-1.400-.2-1.800-.3-.5-.2-.8-.4-1.100-.8-.3-.3-.6-.6-.8-1.100-.1-.4-.3-.9-.3-1.800-.1-1-.1-1.300-.1-4s0-3 .1-4c0-.9.2-1.400.3-1.800.2-.5.4-.8.8-1.100.3-.3.6-.6 1.100-.8.4-.1.9-.3 1.800-.3 1-.1 1.300-.1 4-.1z"/></svg></a>
+          <a data-social="tiktok" aria-label="تيك توك" title="تيك توك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.590 6.690a4.830 4.830 0 0 1-3.770-4.250V2h-3.450v13.670a2.890 2.890 0 0 1-5.200 1.740 2.890 2.890 0 0 1 2.310-4.640 2.930 2.930 0 0 1 .880.130V9.400a6.840 6.840 0 0 0-1-.050A6.330 6.330 0 0 0 5 20.100a6.340 6.340 0 0 0 10.860-4.430v-7a8.160 8.160 0 0 0 4.770 1.520v-3.400a4.850 4.850 0 0 1-1-.1z"/></svg></a>
+          <a data-social="facebook" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 22v-8.500h2.900l.5-3.400h-3.400V8c0-1 .4-1.800 1.900-1.800h1.600V3.200c-.3 0-1.300-.2-2.500-.2-2.600 0-4.300 1.600-4.300 4.400v2.700H7.300v3.400h2.900V22h3.300z"/></svg></a>
+          <a data-social="telegram" aria-label="تيليجرام" title="تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.700 3.500 2.700 10.800c-1 .4-1 1.200 0 1.500l4.800 1.500 1.800 5.700c.2.600.8.800 1.300.4l2.600-2.200 5 3.700c.8.500 1.400.2 1.700-.8L23.200 5c.3-1.300-.5-1.900-1.500-1.500zM9.400 13.200l9.600-6c.4-.3.700-.1.400.2l-7.800 7.200-.3 3.300-1.900-4.700z"/></svg></a>
+          <a data-social="whatsapp" aria-label="قناة واتساب" title="قناة واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 1.800a8.200 8.200 0 1 1-4.300 15.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 0 1 12 3.800zm-3.400 4c-.2 0-.5.100-.7.400-.3.300-1 1-1 2.400s1 2.700 1.200 2.900c.1.200 2 3.100 4.900 4.300 2.400 1 2.900.8 3.400.7.500-.1 1.700-.7 1.900-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.100-.2.300-.8 1-.9 1.200-.2.200-.3.200-.6.100-.3-.2-1.200-.4-2.300-1.400-.9-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.4-.5c.1-.2.200-.3.300-.5.100-.2.100-.4 0-.5l-.9-2.200c-.2-.5-.5-.5-.7-.5z"/></svg></a>
+        </div>
+      </article>
+
       <div class="brands">
-        <article>
-          <h3>Y Net</h3>
-          <p>خدمات عبر الإنترنت في وقت لم تكن فيه طريقة للشراء من الإنترنت في اليمن. هنا تعلّمت كيف أقرأ الفجوة في السوق.</p>
-        </article>
-        <article>
-          <h3>Y Health</h3>
-          <p>برامج تدريب وأنظمة غذائية للمبتدئين. هنا تعلّمت كيف تُبنى علامة من انضباط شخصي.</p>
-        </article>
-        <article>
-          <h3>المونتاج لصنّاع المحتوى</h3>
-          <p>خدمة مونتاج بنظام الدروب سيرفس. كانت أول مهارة تتحول عندي إلى دخل.</p>
-        </article>
-        <article>
-          <h3>Silk Road Scholars</h3>
-          <p>وكالة قبول للطلاب في الصين، ترافق الطالب من باب بيته إلى باب جامعته. هنا تعلّمت الفرق بين مشروع صغير وعمل تجاري حقيقي.</p>
-        </article>
+        <article data-r><h3>Y Net</h3><p>خدمات عبر الإنترنت في وقت لم تكن فيه طريقة للشراء من الإنترنت في اليمن. هنا تعلّمت كيف أقرأ الفجوة في السوق.</p></article>
+        <article data-r style="--d:1"><h3>Y Health</h3><p>برامج تدريب وأنظمة غذائية للمبتدئين. هنا تعلّمت كيف تُبنى علامة من انضباط شخصي.</p></article>
+        <article data-r style="--d:2"><h3>المونتاج لصنّاع المحتوى</h3><p>قدّمت خدمات المونتاج لـ10 من صنّاع المحتوى بنظام الدروب سيرفس. كانت أول مهارة تتحول عندي إلى دخل.</p></article>
       </div>
     </div>
   </section>
 
   <section id="deliver" class="deliver">
     <div class="wrap">
-      <h2>ماذا تحصل عليه من الساعة</h2>
-      <p class="sub">نسير على إطار ثابت من خمس خطوات، ولكل خطوة ناتج مكتوب.</p>
-      <ol class="steps">
-        <li><div><b>الوضوح</b><span>من هو عميلك بالضبط؟ وما المشكلة التي تحلّها له؟ تخرج بوصف عميل مثالي في سطرين.</span></div></li>
-        <li><div><b>العرض</b><span>ماذا تقدّم، وبأي نتيجة، وبكم؟ تخرج بجملة عرض وسعر واضحين.</span></div></li>
-        <li><div><b>الجذب</b><span>أين يوجد عميلك وماذا تقول له؟ تخرج بقناة رئيسية و10 أفكار محتوى.</span></div></li>
-        <li><div><b>التحويل</b><span>كيف تتحول المحادثة إلى بيع دون ضغط؟ تخرج بسكربت محادثة جاهز.</span></div></li>
-        <li><div><b>القياس</b><span>كيف تعرف أن الأمر ينجح؟ تخرج بثلاثة أرقام تتابعها كل أسبوع.</span></div></li>
-      </ol>
-      <p class="note"><b>بعد الجلسة بـ24 ساعة</b> يصلك ملخص مكتوب فيه كل ما سبق، مع خطة 30 يوماً بمهام أسبوعية.</p>
+      <span class="kicker" data-r>الجلسة</span>
+      <h2 data-r>ماذا تحصل عليه من الساعة</h2>
+      <p class="sub" data-r>نسير على إطار ثابت من خمس خطوات، ولكل خطوة ناتج مكتوب. اضغط أي خطوة لترى ما تخرج به منها.</p>
+      <div class="deliver-grid" data-r id="deliverGrid">
+        <div class="tabs" role="tablist" aria-label="خطوات الجلسة" id="tabs">
+          <button class="tab" role="tab" aria-selected="true"><span class="n">1</span><b>الوضوح</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n">2</span><b>العرض</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n">3</span><b>الجذب</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n">4</span><b>التحويل</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n">5</span><b>القياس</b><i class="bar"></i></button>
+        </div>
+        <div class="panel" role="tabpanel" aria-live="polite">
+          <div class="big" id="pBig">01</div>
+          <div class="q" id="pQ">من هو عميلك بالضبط؟ وما المشكلة التي تحلّها له؟</div>
+          <div class="out" id="pOut"><small>تخرج بـ</small><span>وصف عميل مثالي في سطرين</span></div>
+        </div>
+      </div>
+      <p class="note" data-r><b>بعد الجلسة بـ24 ساعة</b> يصلك ملخص مكتوب فيه كل ما سبق، مع خطة 30 يوماً بمهام أسبوعية.</p>
     </div>
   </section>
 
   <section id="flow">
     <div class="wrap">
-      <h2>كيف تسير الأمور</h2>
-      <p class="sub">أدخل الجلسة وأنا مستعد، وتخرج منها وأنت تعرف خطوتك الأولى.</p>
-      <div class="flow">
-        <div>
+      <span class="kicker" data-r>المسار</span>
+      <h2 data-r>كيف تسير الأمور</h2>
+      <p class="sub" data-r>أدخل الجلسة وأنا مستعد، وتخرج منها وأنت تعرف خطوتك الأولى.</p>
+      <div class="flow" id="flowEl" data-r>
+        <div data-n="1">
           <h3>قبل الجلسة</h3>
-          <ul>
-            <li>تحجز الموعد وتدفع</li>
-            <li>تملأ استمارة قصيرة عن مشروعك</li>
-            <li>أراجع حسابك واستمارتك قبل الموعد</li>
-          </ul>
+          <ul><li>تحجز الموعد وتدفع</li><li>تملأ استمارة قصيرة عن مشروعك</li><li>أراجع حسابك واستمارتك قبل الموعد</li></ul>
         </div>
-        <div>
+        <div data-n="2">
           <h3>أثناء الجلسة</h3>
-          <ul>
-            <li>مكالمة فيديو لمدة 60 دقيقة</li>
-            <li>نبدأ بالوضوح والعرض</li>
-            <li>ننتهي بتحديد أول 3 مهام لك</li>
-          </ul>
+          <ul><li>مكالمة فيديو لمدة 60 دقيقة</li><li>نبدأ بالوضوح والعرض</li><li>ننتهي بتحديد أول 3 مهام لك</li></ul>
         </div>
-        <div>
+        <div data-n="3">
           <h3>بعد الجلسة</h3>
-          <ul>
-            <li>ملخص مكتوب خلال 24 ساعة</li>
-            <li>رسالة متابعة بعد 7 أيام</li>
-            <li>جلسة متابعة إن احتجت إليها</li>
-          </ul>
+          <ul><li>ملخص مكتوب خلال 24 ساعة</li><li>رسالة متابعة بعد 7 أيام</li><li>جلسة متابعة إن احتجت إليها</li></ul>
         </div>
       </div>
     </div>
@@ -273,24 +408,17 @@
 
   <section id="fit" style="padding-top:0">
     <div class="wrap">
-      <h2>هل الجلسة مناسبة لك؟</h2>
-      <p class="sub">من الأفضل أن تعرف قبل الحجز.</p>
+      <span class="kicker" data-r>هل تناسبك؟</span>
+      <h2 data-r>هل الجلسة مناسبة لك؟</h2>
+      <p class="sub" data-r>من الأفضل أن تعرف قبل الحجز.</p>
       <div class="fit">
-        <div>
+        <div class="yes" data-r>
           <h3>تناسبك إذا</h3>
-          <ul>
-            <li>لديك مشروع أو خدمة، وليس لديك عملاء ثابتون</li>
-            <li>تعمل كثيراً وتشعر أن النتيجة أقل من الجهد</li>
-            <li>مستعد لتنفيذ خطوات واضحة بعد الجلسة</li>
-          </ul>
+          <ul><li>لديك مشروع أو خدمة، وليس لديك عملاء ثابتون</li><li>تعمل كثيراً وتشعر أن النتيجة أقل من الجهد</li><li>مستعد لتنفيذ خطوات واضحة بعد الجلسة</li></ul>
         </div>
-        <div>
+        <div class="no" data-r style="--d:1">
           <h3>لا تناسبك إذا</h3>
-          <ul>
-            <li>لا تملك بعد فكرة أو خدمة تقدّمها</li>
-            <li>تريد وعداً بدخل أو بأرقام مضمونة</li>
-            <li>تريد من يعمل بدلاً عنك</li>
-          </ul>
+          <ul><li>لا تملك بعد فكرة أو خدمة تقدّمها</li><li>تريد وعداً بدخل أو بأرقام مضمونة</li><li>تريد من يعمل بدلاً عنك</li></ul>
         </div>
       </div>
     </div>
@@ -298,12 +426,13 @@
 
   <section id="book" class="book">
     <div class="wrap">
-      <div>
+      <div data-r>
+        <span class="kicker" style="color:var(--brass-soft)">الحجز</span>
         <h2>احجز جلستك</h2>
         <p>ساعة واحدة، تخرج منها بعرض واضح، وخطة لـ30 يوماً، وسكربت محادثة مع العملاء.</p>
         <p>عدد الجلسات محدود كل أسبوع، حتى أستعد لكل جلسة كما ينبغي.</p>
       </div>
-      <div class="price-card">
+      <div class="price-card tilt" data-r style="--d:1">
         <div class="price">99$ <small>/ جلسة (60 دقيقة)</small></div>
         <ul>
           <li>مراجعة لمشروعك قبل الجلسة</li>
@@ -311,51 +440,134 @@
           <li>ملخص مكتوب وخطة 30 يوماً</li>
           <li>رسالة متابعة بعد 7 أيام</li>
         </ul>
-        <a class="btn book-btn" href="#">اختر موعدك</a>
-        <p class="fine">تظهر لك المواعيد بتوقيتك المحلي.</p>
+        <button class="btn pulse book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>اختر موعدك</button>
+        <p class="fine">تظهر لك المواعيد بتوقيتك المحلي. لم تفتح النافذة؟ <a href="https://cal.com/yahyaa/consultation" target="_blank" rel="noopener" id="directLink">افتح صفحة الحجز مباشرة</a></p>
       </div>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap">
-      <h2>أسئلة شائعة</h2>
-      <details>
-        <summary>كيف تتم الجلسة؟</summary>
-        <p>عبر مكالمة فيديو، ويصلك الرابط بعد تأكيد الحجز. تأكد قبلها من الإنترنت والصوت.</p>
-      </details>
-      <details>
-        <summary>هل تضمن لي نتائج؟</summary>
-        <p>لا أعد بدخل أو بأرقام. أعدك بخطة واضحة وقابلة للتنفيذ، والنتيجة تعتمد على تنفيذك.</p>
-      </details>
-      <details>
-        <summary>كيف أدفع؟</summary>
-        <p>تظهر لك طرق الدفع المتاحة أثناء الحجز. وإن لم تناسبك أي منها، راسلني قبل الحجز لنجد حلاً.</p>
-      </details>
-      <details>
-        <summary>ماذا لو لم يناسبني الموعد؟</summary>
-        <p>يمكنك تغيير الموعد قبل الجلسة بـ24 ساعة على الأقل.</p>
-      </details>
-      <details>
-        <summary>بأي لغة تكون الجلسة؟</summary>
-        <p>بالعربية، ويمكن بالإنجليزية إن كنت تفضّل ذلك.</p>
-      </details>
+      <span class="kicker" data-r>أسئلة</span>
+      <h2 data-r>أسئلة شائعة</h2>
+      <details data-r><summary>كيف تتم الجلسة؟</summary><p>عبر مكالمة فيديو، ويصلك الرابط بعد تأكيد الحجز. تأكد قبلها من الإنترنت والصوت.</p></details>
+      <details data-r><summary>هل تضمن لي نتائج؟</summary><p>لا أعد بدخل أو بأرقام. أعدك بخطة واضحة وقابلة للتنفيذ، والنتيجة تعتمد على تنفيذك.</p></details>
+      <details data-r><summary>كيف أدفع؟</summary><p>تظهر لك طرق الدفع المتاحة أثناء الحجز. وإن لم تناسبك أي منها، راسلني قبل الحجز لنجد حلاً.</p></details>
+      <details data-r><summary>ماذا لو لم يناسبني الموعد؟</summary><p>يمكنك تغيير الموعد قبل الجلسة بـ24 ساعة على الأقل.</p></details>
+      <details data-r><summary>بأي لغة تكون الجلسة؟</summary><p>بالعربية، ويمكن بالإنجليزية إن كنت تفضّل ذلك.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 يحيى عمد</div>
+  <div class="wrap">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <div class="contact">للتواصل والاستفسارات العامة: <a href="mailto:info@yahyaamd.com">info@yahyaamd.com</a></div>
+    © 2026 يحيى عمد
+  </div>
 </footer>
 
-<div class="sticky"><a class="btn book-btn" href="#book">احجز جلستك: 99$</a></div>
+<div class="sticky" id="sticky"><button class="btn light book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>احجز جلستك: 99$</button></div>
 
 <script>
-  // ضع رابط الحجز هنا (Cal.com أو Calendly). زر "اختر موعدك" يقرأ منه.
-  var BOOKING_URL = "";
-  document.querySelectorAll('.price-card .book-btn').forEach(function (a) {
-    if (BOOKING_URL) { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; }
-  });
+  // ===== إعدادات تضعها أنت =====
+  // رابط صفحة الحجز في Cal.com (للاحتياط وللزر النصي). استبدله إن تغيّر اسم الرابط.
+  var BOOKING_URL = "https://cal.com/yahyaa/consultation";
+  // روابط Silk Road: ضع كل رابط داخل علامتي التنصيص. الأيقونة تصبح قابلة للضغط عند وضع الرابط.
+  var SILKROAD_LINKS = {
+    youtube:   "https://www.youtube.com/@silkroadtube",
+    instagram: "",
+    tiktok:    "",
+    facebook:  "",
+    telegram:  "",
+    whatsapp:  ""
+  };
+  // ملاحظة: لتغيير رابط نافذة الحجز، ابحث عن yahyaa/consultation في الملف واستبدله بـ username/اسم-الرابط
+</script>
+
+<!-- نافذة الحجز من Cal.com -->
+<script>
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", {origin: "https://app.cal.com"});
+Cal("ui", {theme: "dark", cssVarsPerTheme: {light: {"cal-brand": "#7B2D26"}, dark: {"cal-brand": "#C49A4A"}}, hideEventTypeDetails: false, layout: "month_view"});
+var calFailed = false;
+window.addEventListener('error', function (e) { var t = e.target; if (t && t.src && t.src.indexOf('app.cal.com/embed') > -1) calFailed = true; }, true);
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.book-btn');
+  if (b && calFailed) { e.preventDefault(); e.stopPropagation(); window.open(BOOKING_URL, '_blank', 'noopener'); }
+}, true);
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)}, $$ = function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  // روابط التواصل
+  $$('.links a[data-social]').forEach(function(a){var u=SILKROAD_LINKS[a.getAttribute('data-social')]; if(u){a.href=u;a.target="_blank";a.rel="noopener"}});
+  var dl=$('#directLink'); if(dl) dl.href=BOOKING_URL;
+
+  // شريط التقدم + الملاحة + الزر الثابت
+  var bar=$('#bar'), nav=$('#nav'), sticky=$('#sticky'), hero=$('.hero');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight, y=window.scrollY||h.scrollTop;
+    bar.style.width=(max>0?y/max*100:0)+'%';
+    nav.classList.toggle('scrolled', y>40);
+    if(sticky) sticky.classList.toggle('show', y>hero.offsetHeight*.6);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // ظهور عند التمرير + عدّاد الأرقام
+  function countUp(el){
+    var to=+el.getAttribute('data-to'), pre=el.getAttribute('data-pre')||'';
+    if(reduce){el.textContent=pre+to;return}
+    var t0=null, dur=1500;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3); el.textContent=pre+Math.round(to*e); if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add('in'); $$('[data-to]',en.target).forEach(countUp); io.unobserve(en.target) }
+  })},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('[data-r]').forEach(function(el){io.observe(el)});
+  $$('.facts strong').forEach(function(s){s.textContent=(s.getAttribute('data-pre')||'')+'0'});
+
+  // تتبّع الماوس في الهيرو
+  if(fine && !reduce){
+    var glow=$('#glow');
+    hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(); glow.style.setProperty('--mx',(e.clientX-r.left)+'px'); glow.style.setProperty('--my',(e.clientY-r.top)+'px')});
+    // إمالة ثلاثية الأبعاد
+    $$('.tilt').forEach(function(el){
+      el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.transform='perspective(900px) rotateY('+(x*-6)+'deg) rotateX('+(y*5)+'deg)'});
+      el.addEventListener('mouseleave',function(){el.style.transform=''});
+    });
+  }
+
+  // خطوات الجلسة
+  var steps=[
+    ['01','من هو عميلك بالضبط؟ وما المشكلة التي تحلّها له؟','وصف عميل مثالي في سطرين'],
+    ['02','ماذا تقدّم، وبأي نتيجة، وبكم؟','جملة عرض وسعر واضحين'],
+    ['03','أين يوجد عميلك وماذا تقول له؟','قناة رئيسية و10 أفكار محتوى'],
+    ['04','كيف تتحول المحادثة إلى بيع دون ضغط؟','سكربت محادثة جاهز'],
+    ['05','كيف تعرف أن الأمر ينجح؟','ثلاثة أرقام تتابعها كل أسبوع']
+  ];
+  var tabs=$$('.tab'), cur=0, timer=null, grid=$('#deliverGrid'), started=false;
+  function show(i){
+    cur=i;
+    tabs.forEach(function(t,k){
+      t.setAttribute('aria-selected',k===i?'true':'false');
+      var b=$('.bar',t); b.style.animation='none'; void b.offsetWidth; b.style.animation='';
+    });
+    $('#pBig').textContent=steps[i][0]; $('#pQ').textContent=steps[i][1]; $('#pOut span').textContent=steps[i][2];
+    ['#pBig','#pQ','#pOut'].forEach(function(s){var el=$(s); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap')});
+  }
+  function auto(){ clearInterval(timer); if(reduce)return; timer=setInterval(function(){show((cur+1)%steps.length)},5500) }
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(i);auto()})});
+  grid.addEventListener('mouseenter',function(){clearInterval(timer);grid.classList.add('paused')});
+  grid.addEventListener('mouseleave',function(){grid.classList.remove('paused');show(cur);auto()});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(en){ if(en.isIntersecting&&!started){started=true;show(0);auto()} })},{threshold:.35});
+  io2.observe(grid);
+})();
 </script>
 </body>
 </html>
