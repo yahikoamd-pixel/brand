@@ -120,6 +120,10 @@
   .feature>*{position:relative;z-index:1}
   .feature .tag{background:rgba(75,188,205,.16);color:var(--sr-mint);border:1px solid rgba(147,205,190,.35)}
   .feature .proof li::before{background:var(--sr-cyan)}
+  mark.hl{color:var(--brass-soft);font-weight:800;font-size:1.1em;padding:.02em .12em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgba(196,154,74,.26),rgba(196,154,74,.26)) right/0% 100% no-repeat;animation:hlDraw 1.1s var(--ease,ease) 1.1s forwards}
+  mark.hl+mark.hl{animation-delay:1.6s}
+  @keyframes hlDraw{to{background-size:100% 100%}}
+  @media (prefers-reduced-motion:reduce){mark.hl{animation:none;background-size:100% 100%}}
   .tag{display:inline-block;background:rgba(0,0,0,.28);color:var(--brass-soft);font-size:14px;font-weight:700;padding:4px 16px;border-radius:999px;margin-bottom:14px}
   .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .feature .sr-lockup{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:20px}
@@ -327,7 +331,7 @@
           <span class="w" style="--i:3"><span><em>المكان</em></span></span>
           <span class="w" style="--i:4"><span><em>الصحيح</em></span></span>
         </h1>
-        <p class="lead">أنا يحيى. بنيت 4 علامات، وقرأت 50 كتاباً في تطوير الذات وبناء الأعمال والمبيعات والتسويق، واستثمرت نحو 4,000 دولار في دورات تدريبية، وأنفقت أكثر من 30 ألف دولار على تشغيل مشروعي الأخير خلال 2026. وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
+        <p class="lead">أنا يحيى. بنيت 4 علامات، وقرأت 50 كتاباً في تطوير الذات وبناء الأعمال والمبيعات والتسويق، <mark class="hl">واستثمرت نحو 4,000 دولار في دورات تدريبية</mark>، <mark class="hl">وأنفقت أكثر من 30 ألف دولار على تشغيل مشروعي الأخير خلال 2026</mark>. وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
         <div class="cta-row">
           <button class="btn light pulse book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>احجز جلستك: 99$</button>
           <a class="btn ghost" href="#deliver">ماذا أحصل عليه من الجلسة؟</a>
@@ -357,7 +361,7 @@
   <div class="wrap">
     <ul>
       <li data-r><strong data-to="4" data-pre="">4</strong>علامات بنيتها بنفسي</li>
-      <li data-r style="--d:1"><strong data-to="200" data-pre="+">+200</strong>طالب خدمتهم وكالة طريق الحرير</li>
+      <li data-r style="--d:1"><strong data-to="200" data-pre="~">~200</strong>طالب خدمتهم وكالة طريق الحرير</li>
       <li data-r style="--d:2"><strong data-to="400" data-pre="~">~400</strong>عميل خدمتهم في أول مشروع بنيته من الصفر</li>
       <li data-r style="--d:3"><strong data-to="10" data-pre="">10</strong>من صنّاع المحتوى قدّمت لهم خدمات المونتاج</li>
     </ul>
@@ -376,7 +380,7 @@
         <div>
           <h3>دفعت ثمن الدرس، لتتعلم أنت بسعر أقل</h3>
           <p>غطّى هذا المبلغ كل ما يتطلبه تشغيل عمل حقيقي. وبعد أخطاء كلّفتني الكثير، عرفت أين يؤتي المال ثمره وأين يضيع.</p>
-          <div class="chips2"><span>فريق عمل</span><span>إنتاج محتوى</span><span>إيجارات</span><span>إعلانات</span><span>نظام بيع</span><span>تسويق</span><span>إدارة</span></div>
+          <div class="chips2"><span>فريق عمل</span><span>إنتاج محتوى</span><span>إيجارات</span><span>إعلانات</span><span>نظام بيع</span><span>تسويق</span><span>إدارة</span><span>اشتراكات أدوات تشغيلية</span><span>تعاونات مع صنّاع محتوى</span></div>
           <p class="lesson">لا أقدم لك نظرية، بل ما عرفته بعد أن دفعت ثمنه.</p>
         </div>
       </div>
@@ -395,7 +399,7 @@
         <h3 class="sr-only">Silk Road Scholars</h3>
         <p>وكالة تساعد الطلاب على الدراسة في الصين. نكون مع الطالب في كل خطوة: الاستشارة، وتجهيز الأوراق، والقبول الجامعي، والخدمات اللوجستية كاملة، من بلده حتى باب جامعته في الصين.</p>
         <ul class="proof">
-          <li>أكثر من 200 طالب</li>
+          <li>ساعدنا قرابة 200 طالب</li>
           <li>تراخيص رسمية في الإمارات والصين</li>
           <li>تعويض 1,000 دولار إذا أخطأنا في ملفك</li>
           <li>وغيرها الكثير من الخدمات المميزة، يمكنك زيارة صفحاتنا على السوشل ميديا</li>
