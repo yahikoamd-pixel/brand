@@ -150,6 +150,16 @@
   .spend p{color:#d6cdbb;font-size:16.5px}
   .spend .chips2{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
   .spend .chips2 span{font-size:14px;padding:4px 14px;border-radius:999px;border:1px solid rgba(232,220,196,.25);background:rgba(232,220,196,.06)}
+  .spend .groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 22px}
+  .spend .grp{background:rgba(232,220,196,.05);border:1px solid rgba(232,220,196,.14);border-radius:18px;padding:18px 20px}
+  .spend .gh{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(232,220,196,.12)}
+  .spend .gi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--brass-soft);background:rgba(196,154,74,.14);border:1px solid rgba(196,154,74,.35)}
+  .spend .gi .ico{width:22px;height:22px}
+  .spend .gh b{display:block;color:#fff;font-size:17px;font-weight:800;line-height:1.3}
+  .spend .gh small{display:block;color:#bfb399;font-size:13px}
+  .spend .grp ul{list-style:none;padding:0;margin:0}
+  .spend .grp li{position:relative;padding:5px 0;padding-inline-start:20px;font-size:15px;color:#e7dfcd}
+  .spend .grp li::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--brass)}
   .spend .lesson{border-inline-start:3px solid var(--brass);padding-inline-start:14px;color:#fff;font-weight:700;margin-top:4px;position:relative;z-index:1}
   .spend>*{position:relative;z-index:1}
   .spent{padding:70px 0 10px}
@@ -170,6 +180,29 @@
   .tab-hint .tap{width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 0 rgba(196,154,74,.6);animation:tapPulse 1.8s infinite}
   @keyframes tapPulse{70%{box-shadow:0 0 0 12px rgba(196,154,74,0)}100%{box-shadow:0 0 0 0 rgba(196,154,74,0)}}
   .panel{scroll-margin-top:84px;scroll-margin-bottom:96px}
+  /* ---- touches ---- */
+  .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+  .ico *{stroke-dasharray:1;stroke-dashoffset:0}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .tab[aria-selected="true"] .ico *{animation:draw .9s cubic-bezier(.4,0,.2,1) both}
+  .tab .n{font-size:0}.tab .n .ico{width:22px;height:22px}
+  .panel{--ptop:0}
+  .panel .pico{position:absolute;top:30px;inset-inline-end:34px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:var(--brass-soft);background:rgba(196,154,74,.12);border:1px solid rgba(196,154,74,.35)}
+  .panel .pico .ico{width:32px;height:32px;stroke-width:1.7}
+  .panel .pico.swap .ico *{animation:draw .9s cubic-bezier(.4,0,.2,1) both}
+  .divider{display:flex;align-items:center;justify-content:center;gap:18px;max-width:640px;margin:0 auto;padding:6px 20px}
+  .divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass));transform:scaleX(0);transition:transform 1.1s var(--ease) .2s}
+  .divider i:last-child{background:linear-gradient(270deg,transparent,var(--brass))}
+  .divider i:first-child{transform-origin:right}.divider i:last-child{transform-origin:left}
+  .divider.in i{transform:scaleX(1)}
+  .divider svg{width:38px;height:38px;flex:none;overflow:visible}
+  .divider svg circle{fill:none;stroke:var(--brass);stroke-width:1.4}
+  .divider svg .dot{fill:var(--ox);stroke:none}
+  .divider svg .r2{opacity:.6;transform-origin:center;animation:ringPulse 5s ease-in-out infinite}
+  .divider svg .r3{opacity:.3;transform-origin:center;animation:ringPulse 5s ease-in-out .6s infinite}
+  @keyframes ringPulse{50%{transform:scale(1.14)}}
+  .grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+  @media (prefers-reduced-motion:reduce){.divider svg .r2,.divider svg .r3{animation:none}.tab[aria-selected="true"] .ico *,.panel .pico.swap .ico *{animation:none}}
   .tab:hover{transform:translateX(-6px)}
   .tab .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sand);color:var(--ox);transition:background .3s,color .3s}
   .tab b{font-size:19px}
@@ -263,6 +296,7 @@
     .facts li:nth-child(n+3){border-top:1px solid rgba(232,220,196,.14)}
     .brands,.fit,.flow{grid-template-columns:1fr}
     .spend{grid-template-columns:1fr;gap:20px;padding:32px 24px}
+    .spend .groups{grid-template-columns:1fr}
     .flow::before{display:none}
     .feature{padding:32px 24px}
     .feature{background:linear-gradient(172deg,#2D2570 0 82%,#C49A4A 82% calc(82% + 3px),#7B2D26 calc(82% + 3px) 100%)}
@@ -275,6 +309,7 @@
     .tab .n{width:30px;height:30px;font-size:14px}
     .tab b{font-size:13.5px}
     .panel .big{font-size:80px}
+    .panel .pico{top:24px;width:52px;height:52px;border-radius:16px}.panel .pico .ico{width:26px;height:26px}
     .price{font-size:54px}
     .links a{width:42px;height:42px}
     .sticky{display:block;position:fixed;inset-inline:0;bottom:0;padding:10px 16px;background:rgba(28,27,26,.95);backdrop-filter:blur(10px);z-index:40;transform:translateY(110%);transition:transform .4s var(--ease)}
@@ -331,7 +366,7 @@
           <span class="w" style="--i:3"><span><em>المكان</em></span></span>
           <span class="w" style="--i:4"><span><em>الصحيح</em></span></span>
         </h1>
-        <p class="lead">أنا يحيى. بنيت 4 علامات، وقرأت 50 كتاباً في تطوير الذات وبناء الأعمال والمبيعات والتسويق، <mark class="hl">واستثمرت نحو 4,000 دولار في دورات تدريبية</mark>، <mark class="hl">وأنفقت أكثر من 30 ألف دولار على تشغيل مشروعي الأخير خلال 2026</mark>. وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على توجيه جهدهم نحو عرض واضح وعملاء حقيقيين، بدل التعب في الاتجاه الخاطئ.</p>
+        <p class="lead">أنا يحيى. بنيت 4 علامات، وقرأت 50 كتاباً في تطوير الذات وبناء الأعمال والمبيعات والتسويق، <mark class="hl">واستثمرت نحو 4,000 دولار في دورات تدريبية</mark>، <mark class="hl">وأنفقت أكثر من 30 ألف دولار على تشغيل مشروعي الأخير خلال 2026</mark>. وما زلت أتعلّم وأطبّق كل يوم. أساعد من هم في العشرينات على وضع جهدهم في المكان الصحيح: عرض واضح، وعملاء حقيقيون، ونتائج تُقاس. وأختصر عليهم الطريق، فلا يدفعون ثمن الأخطاء التي دفعتها.</p>
         <div class="cta-row">
           <button class="btn light pulse book-btn" data-cal-link="yahyaa/consultation" data-cal-config='{"layout":"month_view"}'>احجز جلستك: 99$</button>
           <a class="btn ghost" href="#deliver">ماذا أحصل عليه من الجلسة؟</a>
@@ -368,6 +403,7 @@
   </div>
 </div>
 
+<div class="grain" aria-hidden="true"></div>
 <main>
   <section id="spent" class="spent">
     <div class="wrap">
@@ -380,12 +416,14 @@
         <div>
           <h3>دفعت ثمن الدرس، لتتعلم أنت بسعر أقل</h3>
           <p>غطّى هذا المبلغ كل ما يتطلبه تشغيل عمل حقيقي. وبعد أخطاء كلّفتني الكثير، عرفت أين يؤتي المال ثمره وأين يضيع.</p>
-          <div class="chips2"><span>فريق عمل</span><span>إنتاج محتوى</span><span>إيجارات</span><span>إعلانات</span><span>نظام بيع</span><span>تسويق</span><span>إدارة</span><span>اشتراكات أدوات تشغيلية</span><span>تعاونات مع صنّاع محتوى</span></div>
+          <div class="groups"><div class="grp"><div class="gh"><span class="gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg></span><div><b>التشغيل</b><small>ما يقوم عليه العمل</small></div></div><ul><li>فريق عمل</li><li>إدارة</li><li>إيجار مكتب</li><li>نظام بيع</li><li>اشتراكات أدوات تشغيلية</li></ul></div><div class="grp"><div class="gh"><span class="gi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>النمو</b><small>ما يوصلك إلى العملاء</small></div></div><ul><li>إعلانات</li><li>تسويق</li><li>إنتاج محتوى</li><li>تعاونات مع صنّاع محتوى</li></ul></div></div>
           <p class="lesson">لا أقدم لك نظرية، بل ما عرفته بعد أن دفعت ثمنه.</p>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="divider" data-r aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><circle class="r3" cx="20" cy="20" r="18"/><circle class="r2" cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6.5"/><circle class="dot" cx="20" cy="20" r="2.4"/></svg><i></i></div>
 
   <section id="brands">
     <div class="wrap">
@@ -431,13 +469,14 @@
       <div class="deliver-grid" data-r id="deliverGrid">
         <div class="tabs" role="tablist" aria-label="خطوات الجلسة" id="tabs">
           <div class="tab-hint" aria-hidden="true"><span class="tap"></span>اضغط على أي خطوة لتظهر تفاصيلها</div>
-          <button class="tab" role="tab" aria-selected="true"><span class="n">1</span><b>الوضوح</b><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false"><span class="n">2</span><b>العرض</b><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false"><span class="n">3</span><b>الجذب</b><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false"><span class="n">4</span><b>التحويل</b><i class="bar"></i></button>
-          <button class="tab" role="tab" aria-selected="false"><span class="n">5</span><b>القياس</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="true"><span class="n"></span><b>الوضوح</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n"></span><b>العرض</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n"></span><b>الجذب</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n"></span><b>التحويل</b><i class="bar"></i></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="n"></span><b>القياس</b><i class="bar"></i></button>
         </div>
         <div class="panel" role="tabpanel" aria-live="polite">
+          <div class="pico" id="pIco" aria-hidden="true"></div>
           <div class="big" id="pBig">01</div>
           <div class="q" id="pQ">من هو عميلك بالضبط؟ وما المشكلة التي تحلّها له؟</div>
           <div class="out" id="pOut"><small>تخرج بـ</small><span>وصف عميل مثالي في سطرين</span></div>
@@ -446,6 +485,8 @@
       <p class="note" data-r><b>بعد الجلسة بـ24 ساعة</b> يصلك ملخص مكتوب فيه كل ما سبق، مع خطة 30 يوماً بمهام أسبوعية، وهدية: خطة ميزانية مخصصة لمشروعك تبيّن أين يوضع المال أولاً.</p>
     </div>
   </section>
+
+  <div class="divider" data-r aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><circle class="r3" cx="20" cy="20" r="18"/><circle class="r2" cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6.5"/><circle class="dot" cx="20" cy="20" r="2.4"/></svg><i></i></div>
 
   <section id="flow">
     <div class="wrap">
@@ -509,6 +550,8 @@
       </div>
     </div>
   </section>
+
+  <div class="divider" data-r aria-hidden="true"><i></i><svg viewBox="0 0 40 40"><circle class="r3" cx="20" cy="20" r="18"/><circle class="r2" cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="6.5"/><circle class="dot" cx="20" cy="20" r="2.4"/></svg><i></i></div>
 
   <section id="faq">
     <div class="wrap">
@@ -615,15 +658,24 @@ document.addEventListener('click', function (e) {
     ['04','كيف تتحول المحادثة إلى بيع دون ضغط؟','سكربت محادثة جاهز'],
     ['05','كيف تعرف أن الأمر ينجح؟','ثلاثة أرقام تتابعها كل أسبوع']
   ];
+  var ICONS=[
+    '<circle cx="10.5" cy="10.5" r="6" pathLength="1"/><path d="M15 15l5 5" pathLength="1"/>',
+    '<path d="M12 3l8 6-8 12L4 9z" pathLength="1"/><path d="M4 9h16" pathLength="1"/>',
+    '<path d="M5 4h4v8a3 3 0 006 0V4h4v8a7 7 0 01-14 0z" pathLength="1"/><path d="M5 8h4M15 8h4" pathLength="1"/>',
+    '<circle cx="12" cy="12" r="8" pathLength="1"/><path d="M16 12H8M11 8l-4 4 4 4" pathLength="1"/>',
+    '<path d="M5 20V12M12 20V6M19 20V10" pathLength="1"/><path d="M3 20h18" pathLength="1"/>'];
+  function ico(i){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[i]+'</svg>'}
   var tabs=$$('.tab'), cur=0, timer=null, grid=$('#deliverGrid'), started=false;
+  tabs.forEach(function(t,k){$('.n',t).innerHTML=ico(k)});
   function show(i){
     cur=i;
     tabs.forEach(function(t,k){
       t.setAttribute('aria-selected',k===i?'true':'false');
       var b=$('.bar',t); b.style.animation='none'; void b.offsetWidth; b.style.animation='';
     });
+    $('#pIco').innerHTML=ico(i);
     $('#pBig').textContent=steps[i][0]; $('#pQ').textContent=steps[i][1]; $('#pOut span').textContent=steps[i][2];
-    ['#pBig','#pQ','#pOut'].forEach(function(s){var el=$(s); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap')});
+    ['#pBig','#pQ','#pOut','#pIco'].forEach(function(s){var el=$(s); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap')});
   }
   function auto(){ clearInterval(timer); if(reduce)return; timer=setInterval(function(){show((cur+1)%steps.length)},5500) }
   tabs.forEach(function(t,i){t.addEventListener('click',function(){
