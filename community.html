@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المجتمع | المكان الصحيح</title>
+<meta name="theme-color" content="#1C1B1A">
+<link rel="icon" type="image/svg+xml" href="yahya-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--char:#1C1B1A;--ox:#7B2D26;--ox-deep:#5E201B;--sand:#E8DCC4;--brass:#C49A4A;--page:#F6F1E7;--card:#FBF8F2;--muted:#6B6155;--line:#DDD2BD}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Almarai",Tahoma,Arial,sans-serif;background:var(--page);color:var(--char);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  button{font:inherit}
+  [hidden]{display:none!important}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+  header.bar{background:var(--char);color:#fff;position:sticky;top:0;z-index:10}
+  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+  .brand{font-weight:800;font-size:19px;text-decoration:none;color:#fff}
+  .brand span{color:var(--brass)}
+  .me{display:flex;align-items:center;gap:12px;font-size:14px;color:#d6cdbb}
+  .linkbtn{background:none;border:0;color:var(--brass);font-weight:700;cursor:pointer;padding:6px 4px;font-size:14px}
+
+  .btn{display:inline-block;background:var(--ox);color:var(--sand);text-decoration:none;padding:12px 26px;border-radius:999px;border:0;font-weight:800;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--ox-deep)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn.gold{background:var(--brass);color:var(--char)}
+  .btn.small{padding:7px 16px;font-size:14px}
+  .btn.ghost{background:transparent;color:var(--ox);border:2px solid var(--line)}
+  .btn.danger{background:transparent;color:#a33a2e;border:2px solid #e6c2bb}
+
+  .panel{padding:34px 0 60px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+  h1{font-size:30px;font-weight:800;color:var(--ox);line-height:1.3;margin-bottom:8px}
+  h2{font-size:20px;font-weight:800;color:var(--ox);margin-bottom:10px}
+  p{margin-bottom:10px}
+  .muted{color:var(--muted);font-size:15px}
+
+  /* الدخول */
+  .gate{max-width:460px;margin:30px auto 0;background:var(--char);color:#fff;border-radius:22px;padding:30px 26px}
+  .gate h1{color:#fff}
+  .gate .muted{color:#d6cdbb}
+  .gate label{display:block;font-weight:700;font-size:15px;color:var(--sand);margin:14px 0 6px}
+  .gate input{width:100%;font:inherit;color:var(--char);background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px}
+  .gate input:focus{outline:none;border-color:var(--brass)}
+  .gate .btn{width:100%;margin-top:20px;font-size:17px}
+  .switch{margin-top:14px;font-size:14px;color:#d6cdbb;text-align:center}
+  .msg{margin-top:14px;font-size:15px;padding:10px 12px;border-radius:10px;background:rgba(196,154,74,.15);color:var(--sand)}
+  .msg.err{background:rgba(255,120,100,.15);color:#ffb4a8}
+  .center{text-align:center;padding:50px 10px}
+
+  /* التبويبات */
+  .tabs{display:flex;gap:8px;margin-bottom:18px}
+  .tab{background:#fff;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:700}
+  .tab[aria-selected=true]{background:var(--ox);color:var(--sand);border-color:var(--ox)}
+  .badge{display:inline-block;background:var(--brass);color:var(--char);border-radius:999px;font-size:12px;padding:0 8px;margin-inline-start:6px}
+
+  /* المنشورات */
+  .composer textarea,.cform textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:90px;resize:vertical;background:var(--card)}
+  .composer textarea:focus,.cform textarea:focus{outline:none;border-color:var(--brass)}
+  .composer .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .count{font-size:13px;color:var(--muted)}
+  .post .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .post .who{font-weight:800}
+  .post .time{font-size:13px;color:var(--muted)}
+  .post .body{white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
+  .post .acts{display:flex;gap:6px;flex-wrap:wrap}
+  .comments{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .comment{padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
+  .comment .who{font-weight:800;font-size:15px}
+  .comment .time{font-size:12px;color:var(--muted);margin-inline-start:8px}
+  .comment .body{white-space:pre-wrap;word-break:break-word}
+  .cform{margin-top:10px}
+  .cform textarea{min-height:60px}
+  .cform .btn{margin-top:8px}
+
+  /* الإدارة */
+  .req{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .req .info b{display:block}
+  .req .info span{font-size:14px;color:var(--muted);direction:ltr;unicode-bidi:plaintext}
+  .req .btns{display:flex;gap:8px}
+  .pill{font-size:12px;border-radius:999px;padding:1px 10px;background:var(--sand);color:var(--ox-deep);font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html">المكان <span>الصحيح</span></a>
+    <div class="me" id="meBox" hidden><span id="meName"></span><button class="linkbtn" id="logoutBtn" type="button">خروج</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- لم يُضبط بعد -->
+  <section class="panel" id="vSetup" hidden>
+    <div class="card center"><h2>المجتمع غير مُفعّل بعد</h2><p class="muted">لم تُضبط بيانات الربط بخدمة قاعدة البيانات داخل الملف.</p></div>
+  </section>
+
+  <!-- تحميل -->
+  <section class="panel" id="vLoading"><div class="center muted">جارٍ التحميل…</div></section>
+
+  <!-- الدخول / الطلب -->
+  <section class="panel" id="vGate" hidden>
+    <div class="gate">
+      <h1 id="gTitle">انضم إلى المجتمع</h1>
+      <p class="muted" id="gSub">اكتب اسمك وبريدك، وسيصلك رابط تأكيد. ثم أراجع طلبك بنفسي.</p>
+      <form id="gForm" novalidate>
+        <div id="gNameRow"><label for="gName">الاسم</label><input id="gName" type="text" autocomplete="given-name" maxlength="60"></div>
+        <label for="gEmail">البريد الإلكتروني</label>
+        <input id="gEmail" type="email" autocomplete="email" inputmode="email" dir="ltr">
+        <button class="btn gold" type="submit" id="gBtn">أرسل لي الرابط</button>
+      </form>
+      <div class="msg" id="gMsg" hidden></div>
+      <div class="switch"><button class="linkbtn" type="button" id="gSwitch">لدي حساب؟ ادخل</button></div>
+    </div>
+  </section>
+
+  <!-- بانتظار الموافقة -->
+  <section class="panel" id="vPending" hidden>
+    <div class="card center"><h1>وصل طلبك</h1><p>أراجع الطلبات بنفسي، وسيصلك ما يدل على القبول عند دخولك مرة أخرى. جرّب الدخول بعد يوم أو يومين.</p></div>
+  </section>
+  <section class="panel" id="vRejected" hidden>
+    <div class="card center"><h1>لم يُقبل الطلب</h1><p class="muted">إن كنت ترى أن هناك خطأ فراسلني على info@yahyaamd.com.</p></div>
+  </section>
+
+  <!-- المجتمع -->
+  <section class="panel" id="vApp" hidden>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" id="tabFeed" aria-selected="true" type="button">المنشورات</button>
+      <button class="tab" role="tab" id="tabAdmin" aria-selected="false" type="button" hidden>الطلبات<span class="badge" id="pendCount" hidden>0</span></button>
+    </div>
+
+    <div id="paneFeed">
+      <div class="card composer">
+        <textarea id="newPost" maxlength="2000" placeholder="اكتب ما عندك: سؤال، تجربة، رقم تعلّمت منه…"></textarea>
+        <div class="row"><span class="count" id="postCount">0 / 2000</span><button class="btn" id="postBtn" type="button">انشر</button></div>
+      </div>
+      <div id="feed"></div>
+      <p class="muted center" id="feedEmpty" hidden>لا منشورات بعد. كن أول من يكتب.</p>
+    </div>
+
+    <div id="paneAdmin" hidden>
+      <h2>طلبات بانتظار المراجعة</h2>
+      <div id="pendList"></div>
+      <h2 style="margin-top:26px">الأعضاء</h2>
+      <div id="memList"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== الإعداد: انسخ القيمتين من Supabase > Project Settings > API ===== */
+var SUPABASE_URL = "https://rainbyuialnmgmtbucsl.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_bwYS3eRsQ73oN7RebqZsag_I8IUgVZ7";   // المفتاح العام (anon / publishable). لا تضع هنا مفتاح service_role أبداً.
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var views = ['vSetup','vLoading','vGate','vPending','vRejected','vApp'];
+  function show(id) { views.forEach(function (v) { $(v).hidden = v !== id; }); }
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) { show('vSetup'); return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  var profile = null, booted = false, joinMode = true;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var rtf = null; try { rtf = new Intl.RelativeTimeFormat('ar', { numeric: 'auto' }); } catch (e) {}
+  function ago(iso) {
+    var s = (new Date(iso).getTime() - Date.now()) / 1000, a = Math.abs(s);
+    if (!rtf) return new Date(iso).toLocaleDateString('ar');
+    if (a < 60) return 'الآن';
+    if (a < 3600) return rtf.format(Math.round(s / 60), 'minute');
+    if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour');
+    if (a < 2592000) return rtf.format(Math.round(s / 86400), 'day');
+    return new Date(iso).toLocaleDateString('ar');
+  }
+
+  /* ---------- الدخول ---------- */
+  function setMode(join) {
+    joinMode = join;
+    $('gTitle').textContent = join ? 'انضم إلى المجتمع' : 'ادخل إلى المجتمع';
+    $('gSub').textContent = join ? 'اكتب اسمك وبريدك، وسيصلك رابط تأكيد. ثم أراجع طلبك بنفسي.' : 'اكتب بريدك وسيصلك رابط دخول.';
+    $('gNameRow').hidden = !join;
+    $('gSwitch').textContent = join ? 'لدي حساب؟ ادخل' : 'عضو جديد؟ انضم';
+    $('gMsg').hidden = true;
+  }
+  function gmsg(t, err) { var m = $('gMsg'); m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); m.hidden = false; }
+  $('gSwitch').onclick = function () { setMode(!joinMode); };
+  $('gForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = $('gEmail').value.trim(), name = $('gName').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { gmsg('اكتب بريداً صحيحاً.', true); return; }
+    if (joinMode && !name) { gmsg('اكتب اسمك.', true); return; }
+    var btn = $('gBtn'); btn.disabled = true;
+    var opts = { shouldCreateUser: joinMode, emailRedirectTo: location.origin + location.pathname };
+    if (joinMode) opts.data = { name: name };
+    sb.auth.signInWithOtp({ email: email, options: opts }).then(function (r) {
+      btn.disabled = false;
+      if (r.error && (r.error.status === 429 || /rate|seconds/i.test(r.error.message || ''))) { gmsg('طلبات كثيرة. انتظر دقيقة وحاول مرة أخرى.', true); return; }
+      if (r.error && !joinMode) { /* لا نكشف هل البريد مسجّل أم لا */ }
+      gmsg('إن كان البريد صحيحاً فقد وصلك رابط. افتحه من نفس الجهاز. وإن لم تجده فابحث في الرسائل غير المرغوبة.');
+    }).catch(function () { btn.disabled = false; gmsg('تعذّر الاتصال. حاول مرة أخرى.', true); });
+  });
+  $('logoutBtn').onclick = function () { sb.auth.signOut(); };
+
+  /* ---------- التوجيه حسب الحالة ---------- */
+  function route(session) {
+    $('meBox').hidden = !session;
+    if (!session) { profile = null; setMode(true); show('vGate'); return; }
+    sb.from('profiles').select('id,name,status,is_admin').eq('id', session.user.id).maybeSingle().then(function (r) {
+      if (r.error || !r.data) { show('vGate'); gmsg('تعذّر تحميل حسابك. حاول لاحقاً.', true); return; }
+      profile = r.data; $('meName').textContent = profile.name || session.user.email;
+      if (profile.status === 'approved') { openApp(); }
+      else if (profile.status === 'rejected') { show('vRejected'); }
+      else { show('vPending'); }
+    });
+  }
+  sb.auth.onAuthStateChange(function (ev, session) {
+    // لا نستدعي قاعدة البيانات داخل هذه الدالة مباشرة
+    setTimeout(function () { if (ev === 'TOKEN_REFRESHED') return; booted = true; route(session); }, 0);
+  });
+  sb.auth.getSession().then(function (r) { if (!booted) { booted = true; route(r.data.session); } });
+
+  /* ---------- المجتمع ---------- */
+  function openApp() {
+    show('vApp');
+    $('tabAdmin').hidden = !profile.is_admin; $('tabs').hidden = !profile.is_admin;
+    selectTab('feed'); loadFeed();
+    if (profile.is_admin) loadAdmin();
+  }
+  function selectTab(t) {
+    $('tabFeed').setAttribute('aria-selected', t === 'feed'); $('tabAdmin').setAttribute('aria-selected', t === 'admin');
+    $('paneFeed').hidden = t !== 'feed'; $('paneAdmin').hidden = t !== 'admin';
+  }
+  $('tabFeed').onclick = function () { selectTab('feed'); };
+  $('tabAdmin').onclick = function () { selectTab('admin'); loadAdmin(); };
+
+  $('newPost').addEventListener('input', function () { $('postCount').textContent = this.value.length + ' / 2000'; });
+  $('postBtn').onclick = function () {
+    var t = $('newPost').value.trim(); if (!t) return;
+    var b = this; b.disabled = true;
+    sb.from('posts').insert({ body: t }).then(function (r) {
+      b.disabled = false;
+      if (r.error) { alert('تعذّر النشر. حاول مرة أخرى.'); return; }
+      $('newPost').value = ''; $('postCount').textContent = '0 / 2000'; loadFeed();
+    });
+  };
+
+  function canDelete(authorId) { return profile.is_admin || authorId === profile.id; }
+
+  function loadFeed() {
+    sb.from('posts').select('id,body,created_at,author_id,profiles(name)').order('created_at', { ascending: false }).limit(50).then(function (r) {
+      var box = $('feed'); box.textContent = '';
+      var rows = r.data || [];
+      $('feedEmpty').hidden = rows.length > 0;
+      rows.forEach(function (p) { box.appendChild(renderPost(p)); });
+    });
+  }
+
+  function renderPost(p) {
+    var card = el('article', 'card post');
+    var head = el('div', 'head');
+    head.appendChild(el('span', 'who', (p.profiles && p.profiles.name) || 'عضو'));
+    head.appendChild(el('span', 'time', ago(p.created_at)));
+    card.appendChild(head);
+    card.appendChild(el('div', 'body', p.body));
+    var acts = el('div', 'acts');
+    var cBtn = el('button', 'btn ghost small', 'التعليقات'); cBtn.type = 'button';
+    acts.appendChild(cBtn);
+    if (canDelete(p.author_id)) {
+      var d = el('button', 'btn danger small', 'حذف'); d.type = 'button';
+      d.onclick = function () { if (confirm('حذف هذا المنشور؟')) sb.from('posts').delete().eq('id', p.id).then(loadFeed); };
+      acts.appendChild(d);
+    }
+    card.appendChild(acts);
+    var cBox = null;
+    cBtn.onclick = function () {
+      if (cBox) { cBox.remove(); cBox = null; return; }
+      cBox = el('div', 'comments'); card.appendChild(cBox); loadComments(p.id, cBox);
+    };
+    return card;
+  }
+
+  function loadComments(postId, box) {
+    box.textContent = '';
+    var list = el('div'); box.appendChild(list);
+    sb.from('comments').select('id,body,created_at,author_id,profiles(name)').eq('post_id', postId).order('created_at', { ascending: true }).then(function (r) {
+      (r.data || []).forEach(function (c) {
+        var row = el('div', 'comment');
+        var h = el('div'); h.appendChild(el('span', 'who', (c.profiles && c.profiles.name) || 'عضو')); h.appendChild(el('span', 'time', ago(c.created_at)));
+        if (canDelete(c.author_id)) {
+          var x = el('button', 'linkbtn', 'حذف'); x.type = 'button';
+          x.onclick = function () { if (confirm('حذف التعليق؟')) sb.from('comments').delete().eq('id', c.id).then(function () { loadComments(postId, box); }); };
+          h.appendChild(x);
+        }
+        row.appendChild(h); row.appendChild(el('div', 'body', c.body)); list.appendChild(row);
+      });
+    });
+    var f = el('div', 'cform'); var ta = el('textarea'); ta.maxLength = 1000; ta.placeholder = 'اكتب تعليقاً…';
+    var send = el('button', 'btn small', 'أضف تعليقاً'); send.type = 'button';
+    send.onclick = function () {
+      var t = ta.value.trim(); if (!t) return; send.disabled = true;
+      sb.from('comments').insert({ post_id: postId, body: t }).then(function (r) {
+        send.disabled = false;
+        if (r.error) { alert('تعذّر إضافة التعليق.'); return; }
+        loadComments(postId, box);
+      });
+    };
+    f.appendChild(ta); f.appendChild(send); box.appendChild(f);
+  }
+
+  /* ---------- الإدارة ---------- */
+  function loadAdmin() {
+    sb.rpc('admin_list_members').then(function (r) {
+      var rows = r.data || [], pend = rows.filter(function (m) { return m.status === 'pending'; });
+      var pc = $('pendCount'); pc.textContent = pend.length; pc.hidden = pend.length === 0;
+      var pl = $('pendList'); pl.textContent = '';
+      if (!pend.length) pl.appendChild(el('p', 'muted', 'لا طلبات جديدة.'));
+      pend.forEach(function (m) { pl.appendChild(memberRow(m, true)); });
+      var ml = $('memList'); ml.textContent = '';
+      rows.filter(function (m) { return m.status !== 'pending'; }).forEach(function (m) { ml.appendChild(memberRow(m, false)); });
+    });
+  }
+  function memberRow(m, isPending) {
+    var c = el('div', 'card req');
+    var info = el('div', 'info'); info.appendChild(el('b', '', m.name || '(بلا اسم)')); info.appendChild(el('span', '', m.email));
+    if (!isPending) { var s = el('span', 'pill', m.status === 'approved' ? (m.is_admin ? 'مدير' : 'عضو') : 'مرفوض'); info.appendChild(document.createTextNode(' ')); info.appendChild(s); }
+    c.appendChild(info);
+    var b = el('div', 'btns');
+    function act(label, cls, st) { var x = el('button', 'btn small ' + cls, label); x.type = 'button'; x.onclick = function () { x.disabled = true; sb.rpc('admin_set_status', { uid: m.id, new_status: st }).then(loadAdmin); }; b.appendChild(x); }
+    if (isPending) { act('قبول', 'gold', 'approved'); act('رفض', 'danger', 'rejected'); }
+    else if (!m.is_admin) { if (m.status === 'approved') act('إزالة', 'danger', 'rejected'); else act('قبول', 'gold', 'approved'); }
+    c.appendChild(b); return c;
+  }
+})();
+</script>
+</body>
+</html>
