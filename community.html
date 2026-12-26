@@ -141,7 +141,7 @@
     <div id="paneFeed">
       <div class="card composer">
         <textarea id="newPost" maxlength="2000" placeholder="اكتب ما عندك: سؤال، تجربة، رقم تعلّمت منه…"></textarea>
-        <div class="row"><span class="count" id="postCount">0 / 2000</span><button class="btn" id="postBtn" type="button">انشر</button></div>
+        <div class="row"><span class="count" id="postCount" dir="ltr">0 / 2000</span><button class="btn" id="postBtn" type="button">انشر</button></div>
       </div>
       <div id="feed"></div>
       <p class="muted center" id="feedEmpty" hidden>لا منشورات بعد. كن أول من يكتب.</p>
@@ -206,7 +206,7 @@ var SUPABASE_ANON_KEY = "sb_publishable_bwYS3eRsQ73oN7RebqZsag_I8IUgVZ7";   // �
     sb.auth.signInWithOtp({ email: email, options: opts }).then(function (r) {
       btn.disabled = false;
       if (r.error && (r.error.status === 429 || /rate|seconds/i.test(r.error.message || ''))) { gmsg('طلبات كثيرة. انتظر دقيقة وحاول مرة أخرى.', true); return; }
-      if (r.error && !joinMode) { /* لا نكشف هل البريد مسجّل أم لا */ }
+      if (r.error && (r.error.status >= 500 || /sending|smtp|mail/i.test(r.error.message || ''))) { gmsg('تعذّر إرسال البريد الآن: ' + (r.error.message || r.error.status), true); return; }
       gmsg('إن كان البريد صحيحاً فقد وصلك رابط. افتحه من نفس الجهاز. وإن لم تجده فابحث في الرسائل غير المرغوبة.');
     }).catch(function () { btn.disabled = false; gmsg('تعذّر الاتصال. حاول مرة أخرى.', true); });
   });
