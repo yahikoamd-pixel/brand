@@ -62,7 +62,7 @@
   .hero .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(163,70,58,.55),rgba(123,45,38,.18) 45%,transparent 70%);left:var(--mx,70%);top:var(--my,40%);transform:translate(-50%,-50%);pointer-events:none;transition:left .5s var(--ease),top .5s var(--ease)}
   .hero::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-radial-gradient(ellipse 70% 90% at 22% 55%,transparent 0 34px,rgba(123,45,38,.5) 34px 37px);-webkit-mask-image:radial-gradient(circle at 22% 55%,#000 0,transparent 62%);mask-image:radial-gradient(circle at 22% 55%,#000 0,transparent 62%);animation:drift 24s ease-in-out infinite alternate}
   @keyframes drift{from{transform:scale(1) rotate(0)}to{transform:scale(1.12) rotate(4deg)}}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:130px 0 90px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,min(640px,52vw));justify-content:start;gap:40px;align-items:center;padding:130px 0 90px}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--brass-soft);letter-spacing:.04em;margin-bottom:18px}
   .eyebrow::before{content:"";width:34px;height:2px;background:var(--brass)}
   .hero h1{font-size:clamp(40px,7vw,78px);line-height:1.15;font-weight:800;margin-bottom:24px}
@@ -94,6 +94,12 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes float{0%,100%{transform:translateY(-6px) rotate(-1.5deg)}50%{transform:translateY(8px) rotate(1.5deg)}}
   .photo-slot{display:none}
+  .hero>.wrap{width:100%}
+  .portrait{position:absolute;left:0;top:0;bottom:0;width:min(44vw,780px);margin:0;opacity:0;animation:fadeonly 1.2s .3s var(--ease) forwards;pointer-events:none}
+  @keyframes fadeonly{to{opacity:1}}
+  .portrait .frame{position:absolute;inset:0;overflow:hidden;background:#7B2D26;-webkit-mask-image:linear-gradient(to right,#000 0,#000 66%,transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 66%,transparent 100%)}
+  .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+  .portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,rgba(28,27,26,.55),transparent);pointer-events:none}
   .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(232,220,196,.4);border-radius:14px}
   .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--brass);animation:wheel 1.8s infinite}
   @keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
@@ -324,8 +330,12 @@
     section{padding:68px 0}
     .menu a:not(.btn){display:none}
     .hero-grid,.book .wrap,.deliver-grid{grid-template-columns:1fr;gap:34px}
-    .hero-grid{padding:110px 0 80px}
-    .orb{max-width:240px;order:-1}
+    .hero-grid{padding:6px 0 70px;grid-template-columns:1fr;margin-top:0}
+    .hero{flex-direction:column;align-items:stretch}
+    .portrait{position:relative;left:auto;top:auto;bottom:auto;width:100%;height:min(112vw,470px);margin-top:0}
+    .portrait .frame{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 72%,transparent 100%)}
+    .portrait::after{display:none}
+    .portrait img{object-position:50% 12%}
     .hero{min-height:auto}
     .scroll-hint{display:none}
     .facts ul{grid-template-columns:1fr 1fr}
@@ -371,7 +381,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     .js [data-r]{opacity:1;transform:none}
-    .hero h1 .w>span,.hero p.lead,.hstats,.hero p.humble,.cta-row,.chips,.orb{opacity:1;transform:none}
+    .hero h1 .w>span,.hero p.lead,.hstats,.hero p.humble,.cta-row,.chips,.orb,.portrait{opacity:1;transform:none}
     .flow::before{transform:scaleX(1)}
   }
 </style>
@@ -407,6 +417,7 @@
 
 <header class="hero" id="top">
   <div class="glow" id="glow" aria-hidden="true"></div>
+  <figure class="portrait"><div class="frame"><img src="yahya-photo.jpg" alt="يحيى عمد" width="1100" height="1650" decoding="async" fetchpriority="high"></div></figure>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -423,7 +434,7 @@
           <div class="hs"><b>4</b><span>علامات بنيتها</span></div>
           <div class="hs"><b>50</b><span>كتاباً قرأتها</span><small>مبيعات · أعمال · تسويق</small></div>
           <div class="hs"><b>4,000$</b><span>استثمرتها في دورات</span></div>
-          <div class="hs hot"><b>30,000$</b><span>أنفقتها على التشغيل في 2026</span></div>
+          <div class="hs hot"><b>30,000$</b><span>أنفقتها وكالتي على التشغيل في 2026</span></div>
         </div>
         <p class="humble">وما زلت أتعلّم وأطبّق كل يوم.</p>
         <div class="cta-row">
@@ -432,13 +443,7 @@
         </div>
         <div class="chips"><span>60 دقيقة</span><span>مكالمة فيديو</span><span>ملخص مكتوب</span><span>خطة 30 يوماً</span></div>
       </div>
-      <div class="orb" aria-hidden="true" id="orb">
-        <svg viewBox="0 0 200 200">
-          <circle class="ring r1" cx="100" cy="100" r="96"/>
-          <circle class="ring r2" cx="100" cy="100" r="86"/>
-          <g class="core"><use href="#logo" x="22" y="22" width="156" height="156"/></g>
-        </svg>
-      </div>
+
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
@@ -470,7 +475,7 @@
       <div class="spend tilt" data-r style="margin-top:14px">
         <div>
           <div class="big"><span dir="ltr">30,000$</span></div>
-          <div class="cap">مصاريف تشغيل صرفتها الوكالة خلال سنة واحدة</div>
+          <div class="cap">مصاريف تشغيل صرفتها وكالتي خلال عام 2026</div>
         </div>
         <div>
           <h3>دفعت ثمن الدرس، لتتعلم أنت بسعر أقل</h3>
@@ -511,8 +516,7 @@
           <li>ساعدنا قرابة 200 طالب</li>
           <li>تراخيص رسمية في الإمارات والصين</li>
           <li>تعويض 1,000 دولار إذا أخطأنا في ملفك</li>
-          <li>وغيرها الكثير من الخدمات المميزة، يمكنك زيارة صفحاتنا على السوشل ميديا</li>
-        </ul>
+                  </ul>
         <div class="sr-contact">
           <a href="https://silkroadscholars.co/" target="_blank" rel="noopener" class="sc-site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.600 3.900 5.600 3.900 9S14.600 18.400 12 21c-2.600-2.600-3.900-5.600-3.900-9S9.400 5.600 12 3z"/></svg><span dir="ltr">silkroadscholars.co</span></a>
           <a href="mailto:info@silkroadscholars.co" class="sc-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7l8.500 6.500L20.500 7"/></svg><span dir="ltr">info@silkroadscholars.co</span></a>
@@ -528,8 +532,8 @@
       </article>
 
       <div class="brands">
-        <article data-r><h3>Y Net</h3><p>خدمات شراء عبر الإنترنت لأشخاص لم تكن لديهم طريقة للشراء بأنفسهم. هنا تعلّمت كيف أقرأ الفجوة في السوق.</p></article>
-        <article data-r style="--d:1"><h3>Y Health</h3><p>برامج تدريب وأنظمة غذائية للمبتدئين. هنا تعلّمت كيف تُبنى علامة من انضباط شخصي.</p></article>
+        <article data-r><h3>Y Net</h3><p>مكّنت نحو 400 شخص من الشراء عبر الإنترنت ممن لم تكن لديهم طريقة للشراء بأنفسهم. هنا تعلّمت كيف أقرأ الفجوة في السوق.</p></article>
+        <article data-r style="--d:1"><h3>Y Health</h3><p>برامج تدريب وأنظمة غذائية للمبتدئين، ساعدت أكثر من 100 متدرب. هنا تعلّمت كيف تُبنى علامة من انضباط شخصي.</p></article>
         <article data-r style="--d:2"><h3>المونتاج لصنّاع المحتوى</h3><p>قدّمت خدمات المونتاج لـ10 من صنّاع المحتوى بنظام الدروب سيرفس. كانت أول مهارة تتحول عندي إلى دخل.</p></article>
       </div>
 
