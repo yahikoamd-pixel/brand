@@ -636,11 +636,16 @@
     <div class="wrap">
       <span class="kicker" data-r>أسئلة</span>
       <h2 data-r>أسئلة شائعة</h2>
+      <details data-r><summary>لمن هذه الجلسة؟</summary><p>لمن هم في العشرينات ويريدون وضع جهدهم في المكان الصحيح: عرض واضح، وعملاء حقيقيون، ونتائج تُقاس. سواء كان مشروعك قائماً أو كنت تريد أن تبدأ.</p></details>
+      <details data-r><summary>ماذا سأخرج به من الجلسة؟</summary><p>بعرض واضح لما تقدّمه، وخطة لـ30 يوماً بمهام أسبوعية، وسكربت محادثة مع العملاء. وبعد الجلسة بـ24 ساعة يصلك ملخص مكتوب فيه كل ذلك.</p></details>
+      <details data-r><summary>لماذا 99 دولاراً؟</summary><p>لأنها ستون دقيقة كاملة لحالتك أنت ولمشروعك أنت، لا محتوى عاماً. نبني فيها شيئاً خاصاً بك، بخطوات مدروسة تجنّبك الأخطاء المكلفة في منتصف الطريق.</p></details>
+      <details data-r><summary>ماذا أجهّز قبل الجلسة؟</summary><p>اكتب ما تريد حلّه، وما جرّبته حتى الآن، وأين تتعثر. كلما كان سؤالك أدق كانت الجلسة أنفع.</p></details>
       <details data-r><summary>كيف تتم الجلسة؟</summary><p>عبر مكالمة فيديو، ويصلك الرابط بعد تأكيد الحجز. تأكد قبلها من الإنترنت والصوت.</p></details>
-      <details data-r><summary>هل تضمن لي نتائج؟</summary><p>لا أعد بدخل أو بأرقام. أعدك بخطة واضحة وقابلة للتنفيذ، والنتيجة تعتمد على تنفيذك.</p></details>
       <details data-r><summary>كيف أدفع؟</summary><p>تظهر لك طرق الدفع المتاحة أثناء الحجز. وإن لم تناسبك أي منها، راسلني قبل الحجز لنجد حلاً.</p></details>
       <details data-r><summary>ماذا لو لم يناسبني الموعد؟</summary><p>يمكنك تغيير الموعد قبل الجلسة بـ24 ساعة على الأقل.</p></details>
       <details data-r><summary>بأي لغة تكون الجلسة؟</summary><p>بالعربية، ويمكن بالإنجليزية إن كنت تفضّل ذلك.</p></details>
+      <details data-r><summary>هل يمكنني استرجاع المبلغ؟</summary><p>لا يوجد استرجاع بعد الحجز. لذلك تأكد أن الجلسة تناسبك قبل أن تحجز، وإن كان عندك سؤال فراسلني قبل الحجز.</p></details>
+      <details data-r><summary>هل تضمن لي نتائج؟</summary><p>لا أعد بدخل أو بأرقام. أعدك بخطة واضحة وقابلة للتنفيذ، والنتيجة تعتمد على تنفيذك.</p></details>
     </div>
   </section>
 </main>
@@ -703,6 +708,41 @@ document.addEventListener('click', function (e) {
     if(sticky) sticky.classList.toggle('show', y>hero.offsetHeight*.6);
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // تلاشٍ تدريجي: كلما صعد المحتوى نحو أعلى الشاشة يخفت حتى يختفي
+  (function(){
+    if(reduce) return;
+    var targets=[], vh=0, y0=0, y1=0, raf=0;
+    function collect(el, th){
+      var kids=[].slice.call(el.children).filter(function(k){return !/^(SCRIPT|STYLE|BR)$/.test(k.tagName)});
+      if(el.offsetHeight>th && kids.length && !/^(IMG|SVG|BUTTON|A|H1|H2|H3)$/i.test(el.tagName)){ kids.forEach(function(k){collect(k,th)}) }
+      else if(el.offsetHeight>0){ targets.push({el:el,v:1}) }
+    }
+    function build(){
+      targets.forEach(function(t){t.el.style.filter=''}); targets=[];
+      vh=window.innerHeight; y0=(nav?nav.offsetHeight:70)-4; y1=y0+vh*.30;
+      var th=Math.min(260,vh*.3), roots=[];
+      [].slice.call(document.querySelectorAll('[data-r], .hero .portrait, .hero .hero-grid > div')).forEach(function(e){
+        var p=e.parentElement && e.parentElement.closest('[data-r], .hero .portrait, .hero .hero-grid > div');
+        if(!p) roots.push(e);
+      });
+      roots.forEach(function(r){collect(r,th)});
+      tick();
+    }
+    function tick(){
+      raf=0; var rs=targets.map(function(t){return t.el.getBoundingClientRect()});
+      for(var i=0;i<targets.length;i++){
+        var t=targets[i], b=rs[i].bottom, v=1;
+        if(b<y1){ v=Math.max(0,(b-y0)/(y1-y0)); v=v*v*(3-2*v) }
+        v=Math.round(v*100)/100;
+        if(v!==t.v){ t.v=v; t.el.style.filter = v>=1 ? '' : 'opacity('+v+')' }
+      }
+    }
+    function req(){ if(!raf) raf=requestAnimationFrame(tick) }
+    window.addEventListener('scroll',req,{passive:true});
+    window.addEventListener('resize',function(){ clearTimeout(build.t); build.t=setTimeout(build,200) });
+    window.addEventListener('load',build); build();
+  })();
 
   // ظهور عند التمرير + عدّاد الأرقام
   function countUp(el){
